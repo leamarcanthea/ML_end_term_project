@@ -6,5 +6,9 @@ dist/
 wheels/
 *.egg-info
 
+#Data bases that are too big
+data/raw_data/stock-stocketablissementhistorique-parquet.parquet
+data/raw_data/stock-stocketablissement-parquet.parquet
+
 # Virtual environments
 .venv
