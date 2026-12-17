@@ -1,6 +1,8 @@
 import pandas as pd
+import numpy as np
 import os
 import duckdb
+
 
 
 # -----------------------------------------------------------------------------
@@ -11,9 +13,10 @@ import duckdb
 sirene_hist_raw = os.path.join(os.getcwd(), "data", "raw_data", "stock-stocketablissementhistorique-parquet.parquet")  # periods of each establishment (state, activity over time)
 #print(duckdb.sql(f"DESCRIBE SELECT * FROM '{sirene_hist_raw}'"))  #unfortunately, there is no municipality code in this dataset, so we will have to get current stock etablissement data.
 sirene_stock_raw = os.path.join(os.getcwd(), "data", "raw_data", "stock-stocketablissement-parquet.parquet")  #current stock of establishments
+sirene_ul_raw = os.path.join(os.getcwd(), "data", "raw_data", "stock-stockunitelegale-parquet.parquet")  #legal units (siren): legal category, to identify associations
 sirene_clean = os.path.join(os.getcwd(), "data", "clean_data", "SIRENE.parquet")  #clean data
-COG_2022 = os.path.join(os.getcwd(), "data", "clean_data", "COG_2022_INSEE.parquet")                        # official list of communes, 2022 (INSEE)
-passage_2003_2022 = os.path.join(os.getcwd(), "data", "clean_data", "passage_2003_2022.parquet")                    # old commune codes -> 2022 codes (mergers)
+COG_2022 = os.path.join(os.getcwd(), "data", "clean_data", "COG_2022_INSEE.parquet")     # official list of communes, 2022 (INSEE)
+passage_2003_2022 = os.path.join(os.getcwd(), "data", "clean_data", "passage_2003_2022.parquet")  # old commune codes -> 2022 codes (mergers)
 sirene_clean = os.path.join(os.getcwd(), "data", "clean_data", "sirene_per_commune.parquet")   
 
 
@@ -34,6 +37,24 @@ categories = { #mix of current (rev2) and old (rev1) NAF codes, as well as versi
     "15.8C": "bakery", 
     "15.8D": "bakery",
 }
+cats_commerce = ["bar", "tabac", "bakery"]  # shops: identified by their activity code (above)
+
+###1b. Associations: identified by the LEGAL CATEGORY of their legal unit, not by the activity code
+# (an association can have any activity: sport, culture, crèche, home care...)
+# Only SIRENE, for consistency: covers all of France incl. Alsace-Moselle (the RNA excludes 57, 67, 68)
+# Source: INSEE list of legal categories (family "Association"); codes stable over time
+cj_asso = ["9220",   # association déclarée (loi 1901)
+           "9221",   # association d'insertion par l'économique
+           "9222",   # association intermédiaire
+           "9230",   # association reconnue d'utilité publique
+           "9260"]   # association de droit local (Bas-Rhin, Haut-Rhin, Moselle)
+# 9223 (groupement d'employeurs) excluded: pooling of employees between firms, not associative life
+# Sub-category "civic": associations whose activity is the generic associative code
+naf_asso_civic = ["94.99Z",  # autres organisations fonctionnant par adhésion volontaire (NAF rev. 2, since 2008)
+                  "91.3E"]   # organisations associatives n.c.a. (NAF 1993 / rev. 1, before 2008)
+cats_asso = ["asso_all", "asso_civic"]
+# Limitation: only associations with a SIRET (employers, subsidised, or with tax obligations);
+# small associations living only on membership fees may be missing (see coverage check, section 2)
 
 ###2. Years: stock of establishments on 1 January of each year
 years = list(range(2003, 2023))  # 2003 to 2022 (1 January 2022 = just before the election) bc we don't have data yet on how to match communes codes prior to 2003 with current codes (INSEE's official list of communes only goes back to 2003)
@@ -49,7 +70,21 @@ codes = pd.DataFrame({"activite": list(categories.keys()),
                       "categorie": list(categories.values())})
 duckdb.register("codes", codes)
 
-###1. Periods during which an establishment was ACTIVE ("A") with one of our activity codes
+###1. Associations: siren of all legal units with an association legal category
+cj_liste = ", ".join(f"'{c}'" for c in cj_asso)              # -> '9220', '9221', ... (for the SQL query)
+naf_liste = ", ".join(f"'{c}'" for c in naf_asso_civic)
+sirens_asso = duckdb.sql(f"""
+    SELECT CAST(siren AS VARCHAR) AS siren
+    FROM '{sirene_ul_raw}'
+    WHERE CAST(categorieJuridiqueUniteLegale AS VARCHAR) IN ({cj_liste})
+""").df()
+duckdb.register("sirens_asso", sirens_asso)
+#print("Legal units with an association legal category:", len(sirens_asso))
+
+###2. Periods during which an establishment was ACTIVE ("A"):
+#   - shops: with one of our activity codes
+#   - associations: any activity (asso_all), or the generic associative code (asso_civic)
+# An association in 94.99Z appears in both asso_all and asso_civic (each category is counted separately)
 periodes = duckdb.sql(f"""
     SELECT h.siret,
            CAST(h.dateDebut AS DATE) AS debut,
@@ -58,14 +93,30 @@ periodes = duckdb.sql(f"""
     FROM '{sirene_hist_raw}' AS h
     JOIN codes AS c ON h.activitePrincipaleEtablissement = c.activite
     WHERE h.etatAdministratifEtablissement = 'A'
+
+    UNION ALL
+
+    SELECT h.siret, CAST(h.dateDebut AS DATE) AS debut, CAST(h.dateFin AS DATE) AS fin, 'asso_all' AS categorie
+    FROM '{sirene_hist_raw}' AS h
+    WHERE h.etatAdministratifEtablissement = 'A'
+      AND CAST(h.siren AS VARCHAR) IN (SELECT siren FROM sirens_asso)
+
+    UNION ALL
+
+    SELECT h.siret, CAST(h.dateDebut AS DATE) AS debut, CAST(h.dateFin AS DATE) AS fin, 'asso_civic' AS categorie
+    FROM '{sirene_hist_raw}' AS h
+    WHERE h.etatAdministratifEtablissement = 'A'
+      AND CAST(h.siren AS VARCHAR) IN (SELECT siren FROM sirens_asso)
+      AND h.activitePrincipaleEtablissement IN ({naf_liste})
 """).df()
+#print(periodes["categorie"].value_counts())
 
 
 # -----------------------------------------------------------------------------
 # 2. Checks on the dates, and removal of the errors
 # -----------------------------------------------------------------------------
 
-###0. SQL query to check the number of rows, filled and valid dates, and min/max dates
+###0. SQL query to check the number of rows, filled and valid dates, and min/max dates (shops only: bars, tabacs, bakeries)
 check = duckdb.sql(f"""
     SELECT COUNT(*)                                   AS n_rows,
            COUNT(h.dateDebut)                         AS n_debut_filled,   -- COUNT(column) skips NULLs
@@ -78,26 +129,38 @@ check = duckdb.sql(f"""
     JOIN codes AS c ON h.activitePrincipaleEtablissement = c.activite
     WHERE h.etatAdministratifEtablissement = 'A'
 """).df()
-print(check.T)   # .T = one line per indicator, easier to read. 650,100 periods, all start dates filled and valid, 111,533 periods with no end date (= still running today, so ok)
+#print(check.T)   # .T = one line per indicator, easier to read. 650,100 periods, all start dates filled and valid, 111,533 periods with no end date (= still running today, so ok)
 
-###1. Same number of rows as periodes -> nothing lost in the query
-print("Same number of rows:", check["n_rows"][0] == len(periodes)) # all good
+###1. Same number of rows as periodes -> nothing lost in the query (shops only, since periodes now also has associations)
+#print("Same number of rows:", check["n_rows"][0] == (periodes["categorie"].isin(cats_commerce)).sum()) # all good
+
+###1b. Same checks on all periods, associations included
+#print("Missing start dates:", periodes["debut"].isna().sum())
+#print("Periods with no end date (= still running today):", periodes.groupby("categorie")["fin"].apply(lambda f: f.isna().sum()))
+#print("First / last start:", periodes["debut"].min(), "/", periodes["debut"].max())
 
 ###2. Distribution of start years (look for odd years or holes)
-print(periodes["debut"].dt.year.value_counts().sort_index()) #weird: 1 start date is 24, another is 205, probably typos but we will remove them. 
+#print(periodes["debut"].dt.year.value_counts().sort_index()) #weird: 1 start date is 24, another is 205, probably typos but we will remove them. 
 
 ###3. CHECK: problematic periods for the 2003-2022 stocks
 fin_future    = periodes["fin"] > pd.Timestamp("2026-12-31") # end date in the future = typo
 fin_avant     = periodes["fin"] < periodes["debut"]  # ends before it starts
 debut_absurde = periodes["debut"].dt.year < 1800  # start in year 24 or 205 = typo 
-print("End date after 2026:", fin_future.sum()) #2 
+"""print("End date after 2026:", fin_future.sum()) #2 
 print("End before start:", fin_avant.sum()) #0
 print("Absurd start dates (before 1800):", debut_absurde.sum()) #2 as seen before
-print(periodes[fin_future | fin_avant | debut_absurde])
+print(periodes[fin_future | fin_avant | debut_absurde])"""
 
 erreurs = fin_future | fin_avant | debut_absurde 
-periodes = periodes[~erreurs] #removal of these errors (just 4)
+#print("Periods removed, by category:", periodes.loc[erreurs, "categorie"].value_counts())
+periodes = periodes[~erreurs] #removal of these errors (just 4 for shops)
 
+###4. CHECK: SIRENE coverage of associations (compare with INSEE: 1.3 million active associations in 2018,
+# 170,000 employers and 1.1 million non-employers - Insee Première n° 1857, 2021)
+asso = periodes[periodes["categorie"] == "asso_all"].copy()
+asso["siren"] = asso["siret"].str[:9]                     # legal unit = first 9 digits of the siret
+actives_2018 = asso[(asso["debut"] <= "2018-12-31") & (asso["fin"].isna() | (asso["fin"] >= "2018-01-01"))]
+print("Associations active in 2018 in SIRENE:", actives_2018["siren"].nunique()) #1 013 559, so almost 80% of what INSEE found.
 
 
 # -----------------------------------------------------------------------------
@@ -109,12 +172,16 @@ periodes = periodes[~erreurs] #removal of these errors (just 4)
 ###1. Municipality code of our establishments (from the current stock file)
 duckdb.register("periodes", periodes)
 communes_etab = duckdb.sql(f"""
-    SELECT e.siret, e.codeCommuneEtablissement AS code_commune
+    SELECT e.siret, e.codeCommuneEtablissement AS code_commune,
+           e.numeroVoieEtablissement       AS numero,      -- street number (12)
+           e.indiceRepetitionEtablissement AS indice,      -- B = bis, T = ter...
+           e.typeVoieEtablissement         AS type_voie,   -- RUE, AV, PL...
+           e.libelleVoieEtablissement      AS voie         -- street name (DE LA REPUBLIQUE)
     FROM '{sirene_stock_raw}' AS e
     WHERE e.siret IN (SELECT DISTINCT siret FROM periodes)
 """).df()
-print("Establishments found in the stock file:", len(communes_etab),
-      "out of", periodes["siret"].nunique())
+#print("Establishments found in the stock file:", len(communes_etab),
+#      "out of", periodes["siret"].nunique()) #389418 out of 389418, perfect
 
 
 # -----------------------------------------------------------------------------
@@ -140,8 +207,8 @@ communes_etab.loc[code.isna(), "type_code"] = "missing" #no commune code: droppe
 communes_etab.loc[code.isin(cog_com), "type_code"] = "ok_2022" #360,977, so 92.7% of all establishments have a valid 2022 commune code.
 communes_etab.loc[code.isin(arm_vers_commune.keys()), "type_code"] = "arrondissement" #the 27,86 establishments in arrondissements of Paris, Lyon, Marseille (7.2 % of all establishments) are placed in their commune. we are going to give them the code of their commune, so YOUPEE, more than 99% of establishments will have a valid 2022 commune code!!!!!
 communes_etab.loc[code.isin(vers_2022.keys()) & ~code.isin(cog_com), "type_code"] = "old_code" #communes merged since 2003: converted with passage table. 180, so 0.04% of all establishments, but with them we're almost reaching 100% of establishments with a valid 2022 commune code.
-print("\nType of municipality code:")
-print(communes_etab["type_code"].value_counts())
+#print("\nType of municipality code:")
+#print(communes_etab["type_code"].value_counts())
 
 ###4. Conversion: arrondissement -> commune, then old code -> 2022 code
 communes_etab["code_insee"] = code.replace(arm_vers_commune)
@@ -149,9 +216,19 @@ communes_etab["code_insee"] = communes_etab["code_insee"].map(vers_2022).fillna(
 
 ###5. What still isn't in the 2022 list? (expected: overseas collectivities, abroad, missing codes)
 reste = communes_etab[~communes_etab["code_insee"].isin(cog_com)]
-print("\nEstablishments with no valid 2022 code (dropped):", len(reste))
-print(reste["code_insee"].value_counts(dropna=False).head(20)) #indeed mostly COM codes (Saint-Martin, Nouvelle-Calédonie, Saint-Barthélemy, Saint-Pierre-et-Miquelon, Wallis-et-Futuna), and some missing codes (NaN). We will drop them.
+#print("\nEstablishments with no valid 2022 code (dropped):", len(reste))
+#print(reste["code_insee"].value_counts(dropna=False).head(20)) #indeed mostly COM codes (Saint-Martin, Nouvelle-Calédonie, Saint-Barthélemy, Saint-Pierre-et-Miquelon, Wallis-et-Futuna), and some missing codes (NaN). We will drop them.
 communes_etab = communes_etab[communes_etab["code_insee"].isin(cog_com)]
+
+###6. Address key: commune + number + repetition index + street type + street name, cleaned
+morceaux = communes_etab[["numero", "indice", "type_voie", "voie"]].fillna("").astype(str)
+adresse = (morceaux["numero"] + " " + morceaux["indice"] + " " + morceaux["type_voie"] + " " + morceaux["voie"])
+adresse = adresse.str.upper().str.replace(r"\s+", " ", regex=True).str.strip()   # same case, single spaces
+communes_etab["adresse"] = communes_etab["code_insee"] + " | " + adresse
+# No street name, or address hidden ("[ND]" = not diffusible): no address -> cannot be matched
+sans_adresse = (morceaux["voie"].str.strip() == "") | morceaux["voie"].str.contains("[ND]", regex=False)
+communes_etab.loc[sans_adresse, "adresse"] = pd.NA
+#print("\nEstablishments with no usable address:", sans_adresse.sum(), "out of", len(communes_etab)) #32065 out of 388992, so 8%
 
 
 # -----------------------------------------------------------------------------
@@ -159,7 +236,7 @@ communes_etab = communes_etab[communes_etab["code_insee"].isin(cog_com)]
 # -----------------------------------------------------------------------------
 
 ###0. Attach the commune to each period
-periodes = periodes.merge(communes_etab[["siret", "code_insee"]], on="siret", how="inner")
+periodes = periodes.merge(communes_etab[["siret", "code_insee", "adresse"]], on="siret", how="inner")
 
 ###1. An establishment counts in the stock of year y if one of its active periods covers 1 January y
 duckdb.register("periodes_com", periodes)
@@ -181,7 +258,7 @@ stock.columns = [f"stock_{cat}_{an}" for cat, an in stock.columns]
 stock = stock.reset_index()
 
 # If a category x year never appears (e.g. on a test sample), create the column with 0
-cats = ["bar", "tabac", "bakery"]  # the 3 category names, used in the loops below
+cats = cats_commerce + cats_asso  # all category names (shops + associations), used in the loops below
 for cat in cats:
     for an in years:
         if f"stock_{cat}_{an}" not in stock.columns:
@@ -191,19 +268,19 @@ for cat in cats:
 stock = pd.DataFrame({"code_insee": sorted(cog_com)}).merge(stock, on="code_insee", how="left").fillna(0)
 
 ### CHECK: national stock each year (look for sudden jumps, e.g. in 2008 with the NAF change)
-print("\nNational stock on 1 January:")
-print(pd.DataFrame({cat: [stock[f"stock_{cat}_{an}"].sum() for an in years] for cat in cats},
-                   index=years).astype(int))
+#print("\nNational stock on 1 January:")
+#print(pd.DataFrame({cat: [stock[f"stock_{cat}_{an}"].sum() for an in years] for cat in cats},
+#                   index=years).astype(int))
 
 ### CHECK: number of communes with at least one bar, each year
-print(pd.Series({an: (stock[f"stock_bar_{an}"] > 0).sum() for an in years}, name="communes_with_a_bar"))
+#print(pd.Series({an: (stock[f"stock_bar_{an}"] > 0).sum() for an in years}, name="communes_with_a_bar"))
 
 
 # -----------------------------------------------------------------------------
 # 6. Closure variables per commune
 # -----------------------------------------------------------------------------
 
-for cat in cats:
+for cat in cats_commerce:
     debut, fin = stock[f"stock_{cat}_2003"], stock[f"stock_{cat}_2022"]
 
     ###1. Net change in the stock (works even with relocations, see report)
@@ -212,15 +289,16 @@ for cat in cats:
     ###2. Net loss rate relative to the initial stock (NaN if no establishment in 2003)
     stock[f"{cat}_loss_rate"] = (debut - fin).clip(lower=0) / debut.where(debut > 0)
 
-    ###3. Lost more than 50% of the initial stock (Subtil's definition of "treated")
-    stock[f"{cat}_lost_half"] = (stock[f"{cat}_loss_rate"] > 0.5).astype(int)
+    ###3. Lost more than 50% of the initial stock (Subtil's definition of "treated"); NaN if no establishment in 2003. We'll drop these obserations in the linear model.
+    stock[f"{cat}_lost_half"] = (stock[f"{cat}_loss_rate"] > 0.5).astype(int).where(debut > 0)
 
-    ###4. None left in 2022, while there was at least one in 2003
-    stock[f"{cat}_none_left"] = ((debut > 0) & (fin == 0)).astype(int)
+    ###4. None left in 2022, while there was at least one in 2003; NaN if no establishment in 2003
+    stock[f"{cat}_none_left"] = ((debut > 0) & (fin == 0)).astype(int).where(debut > 0)
 
-    ###5. Net loss by sub-period (lets the model find the time profile; 2003-07 is 1 year shorter)
+    ###5. Net loss by sub-period (lets the model find the time profile; 2003-07 is 1 year shorter). Relative to the 2003 stock, like the other indicators: share of the 2003 establishments lost during the sub-period. NaN if no establishment in 2003.
     for a, b in [(2003, 2007), (2007, 2012), (2012, 2017), (2017, 2022)]:
-        stock[f"{cat}_loss_{a}_{b}"] = (stock[f"stock_{cat}_{a}"] - stock[f"stock_{cat}_{b}"]).clip(lower=0)
+        perte = (stock[f"stock_{cat}_{a}"] - stock[f"stock_{cat}_{b}"]).clip(lower=0)
+        stock[f"{cat}_loss_rate_{a}_{b}"] = perte / debut.where(debut > 0)
 
 ###7. Bars: years since the last bar disappeared (0 if the commune still has a bar)
 annee_dernier_bar = pd.Series(pd.NA, index=stock.index, dtype="Int64")
@@ -229,14 +307,92 @@ for an in years:
 stock["bar_years_without"] = 2022 - annee_dernier_bar
 stock.loc[stock["stock_bar_2022"] > 0, "bar_years_without"] = 0
 # NaN = never had a bar over 2003-2022 (to treat as its own category in the model)
+#Also our simple timing variable for the linear model (among communes that lost all their bars): does the vote increase with the time spent without a bar? Replaces Subtil's event-time analysis, which a single-election cross-section cannot reproduce cleanly (takeover gaps notably, few issues.)
 
-print("\nCommunes that lost all their bars over 2003-2022:", stock["bar_none_left"].sum()) #3204, so 27 % of the communes that had a bar in 2003!!!!
-print("Communes that lost more than half of their bars:", stock["bar_lost_half"].sum()) #3584 so almost 31% of the communes that had a bar in 2003!!!!! (that includes the communes that have lost all their bars, so this is the most relevant indicator maybe.)
+#print("\nCommunes that lost all their bars over 2003-2022:", stock["bar_none_left"].sum()) #3204, so 27 % of the communes that had a bar in 2003!!!!
+#print("Communes that lost more than half of their bars:", stock["bar_lost_half"].sum()) #3584 so almost 31% of the communes that had a bar in 2003!!!!! (that includes the communes that have lost all their bars, so this is the most relevant indicator maybe.)
+
+
+###8. Bars: net openings (Subtil's symmetry test). We fllow Subtil's definition: first increase in the stock, after which the stock never decreases again
+annee_ouverture = pd.Series(pd.NA, index=stock.index, dtype="Int64")
+for i in range(1, len(years)):
+    an, an_avant = years[i], years[i - 1]
+    hausse = stock[f"stock_bar_{an}"] > stock[f"stock_bar_{an_avant}"]                  # increase this year
+    jamais_baisse = pd.concat([stock[f"stock_bar_{a}"] for a in years[i:]], axis=1).min(axis=1) >= stock[f"stock_bar_{an}"]  # never below afterwards
+    nouvelle = hausse & jamais_baisse & annee_ouverture.isna()                           # keep only the FIRST such year
+    annee_ouverture[nouvelle] = an
+stock["bar_years_since_opening"] = 2022 - annee_ouverture         # NaN = no lasting increase
+
+# Border years excluded: an increase in the last 3 years (2020-2022) has too few later years
+stock["bar_opened"] = (stock["bar_years_since_opening"] >= 3).fillna(False).astype(int)   # 1 = lasting increase (2004-2019)
+#print("Communes with a lasting increase in bars (2004-2019):", stock["bar_opened"].sum()) #6200 communes.
+
+
+###9. Bars: closures of long-established bars (open more than 10 years when they closed), transposition of Bolet's "community pubs" (old, rooted pubs). 1 Limitation though: a change of owner usually creates a new SIRET, so the age is that of the current operator
+duckdb.register("periodes_bar", periodes[periodes["categorie"] == "bar"])
+vieux_bars = duckdb.sql("""
+    WITH vie AS (                                    -- one row per bar: first opening, last closure
+        SELECT siret, code_insee, adresse,
+               MIN(debut) AS ouverture,
+               CASE WHEN COUNT(*) = COUNT(fin) THEN MAX(fin) END AS fermeture   -- NULL if a period is still running
+        FROM periodes_bar
+        GROUP BY siret, code_insee, adresse
+    ),
+    vieux AS (                                       -- closed between 2003 and 2022, after more than 10 years
+        SELECT * FROM vie
+        WHERE fermeture >= DATE '2003-01-01' AND fermeture < DATE '2022-01-01'
+          AND fermeture >= ouverture + INTERVAL 10 YEAR
+    )
+    SELECT v.code_insee, v.siret,
+           -- "replaced" = another bar opens AT THE SAME ADDRESS between 6 months before and 12 months after
+           -- the closure (= change of owner: new SIRET, same café). NULL if the address is unknown.
+           CASE WHEN v.adresse IS NULL THEN NULL
+                ELSE EXISTS (SELECT 1 FROM vie AS n
+                             WHERE n.adresse = v.adresse AND n.siret <> v.siret -- same address, different SIRET
+                               AND n.ouverture BETWEEN v.fermeture - INTERVAL 6 MONTH -- there may be some overlap, in general closures may happen later (liquidation, closure declared after the fact, etc.)
+                                                   AND v.fermeture + INTERVAL 24 MONTH) -- why 24 months? Gives a café time to stay closed between owners and finding a buyer + renovation work + the licence transfer. After 24 months, we consider it more like a new bar opening at the same address, rather than a change of owner (quasi same result when taking 12 months (false: 13901, true: 5172))
+           END AS remplace
+    FROM vieux AS v
+""").df()
+#print("\nLong-established bar closures taken over at the same address (True), not taken over (False), address unknown (None):")
+#print(vieux_bars["remplace"].value_counts(dropna=False)) #false: 13620, true: 5453, NA: 1524
+
+# Count per commune: all closures, and closures NOT taken over (= cafés that really disappeared)
+# Unknown address -> counted as not taken over (we cannot show it was taken over)
+vieux_bars["non_remplace"] = ~(vieux_bars["remplace"] == True).fillna(False).astype(bool)
+par_commune = vieux_bars.groupby("code_insee").agg(
+    bar_old_closures=("siret", "count"),
+    bar_old_closures_unreplaced=("non_remplace", "sum"))
+stock = stock.merge(par_commune.reset_index(), on="code_insee", how="left")
+for col in ["bar_old_closures", "bar_old_closures_unreplaced"]:
+    stock[col] = stock[col].fillna(0).astype(int)
+# Rates relative to the 2003 stock (NaN if no bar in 2003)
+stock["bar_old_closure_rate"] = stock["bar_old_closures"] / stock["stock_bar_2003"].where(stock["stock_bar_2003"] > 0)
+stock["bar_old_closure_unreplaced_rate"] = stock["bar_old_closures_unreplaced"] / stock["stock_bar_2003"].where(stock["stock_bar_2003"] > 0)
+#print("Long-established bars closed 2003-2022:", stock["bar_old_closures"].sum(),
+#      "in", (stock["bar_old_closures"] > 0).sum(), "communes") #20597 in 7689 communes
+#print("  > of which not replaced:", stock["bar_old_closures_unreplaced"].sum(),
+#      "in", (stock["bar_old_closures_unreplaced"] > 0).sum(), "communes") #15144 in 6753 communes
+
+
+###10. Associations: change over 2003-2022
+# (to be divided by population once merged with census data: associations per 1,000 inhabitants)
+for cat in cats_asso:
+    debut, fin = stock[f"stock_{cat}_2003"], stock[f"stock_{cat}_2022"]
+    stock[f"{cat}_net_change"] = fin - debut                                  # gain or loss of associations
+    stock[f"{cat}_growth_rate"] = (fin - debut) / debut.where(debut > 0)      # NaN if no association in 2003
+#print("\nCommunes with no association in 2022:", (stock["stock_asso_all_2022"] == 0).sum()) #2 149
+
+### CHECK: Alsace-Moselle is covered (absent from the RNA, present in SIRENE through category 9260)
+alsace_moselle = stock["code_insee"].str[:2].isin(["57", "67", "68"])
+#print("Associations in Alsace-Moselle in 2022:", stock.loc[alsace_moselle, "stock_asso_all_2022"].sum()) # 36 504 associations, so yes, SIRENE covers Alsace-Moselle (RNA does not). These associations would have been missed if we had used the RNA instead of SIRENE.
+
+
 
 
 # -----------------------------------------------------------------------------
 # 7. Save the clean data
 # -----------------------------------------------------------------------------
 
-os.makedirs(os.path.dirname(sirene_clean), exist_ok=True)  # create data/clean_data/ if needed
+os.makedirs(os.path.dirname(sirene_clean), exist_ok=True) #creates data/clean_data/ if needed
 stock.to_parquet(sirene_clean, index=False)
