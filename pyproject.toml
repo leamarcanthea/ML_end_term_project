@@ -15,9 +15,9 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pyproj>=3.8.0",
     "scikit-learn>=1.10.0",
-    "spicy>=0.16.0",
+    "scipy",
+    "python-calamine>=0.11.0",
 ]
-
 [project.scripts]
 ml-farright = "ml_farright:main"
 
