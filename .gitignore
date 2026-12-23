@@ -13,3 +13,4 @@ data/raw_data/stock-stockunitelegale-parquet.parquet
 
 # Virtual environments
 .venv
+data/raw_data/
