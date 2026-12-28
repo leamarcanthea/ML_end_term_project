@@ -3,7 +3,7 @@ import os
 import duckdb
 import pandas as pd
 
-####NOT MANY CLOSURES SO LET IT DOWN FOR NOW
+####NOT MANY CLOSURES SO PUT IT ASIDE FOR NOW
  
 # Post offices, 2015 -> 2020: which communes kept, converted or lost their post office?
 # Source: INSEE, BPE evolution 2015-2020-2025, COMMUNE level (presence = 1, absence = 0).
