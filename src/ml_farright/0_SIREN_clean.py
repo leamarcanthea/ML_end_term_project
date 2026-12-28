@@ -361,7 +361,7 @@ vieux_bars = duckdb.sql("""
           AND ouverture <= DATE '2003-01-01'             -- MODIF 6: already open in 2003, like the denominator (2003 stock). Otherwise the rate can exceed 1
     )
     SELECT v.code_insee, v.siret,
-           -- "replaced" = another bar opens AT THE SAME ADDRESS between 6 months before and 12 months after
+           -- "replaced" = another bar opens AT THE SAME ADDRESS between 6 months before and 24 months after
            -- the closure (= change of owner: new SIRET, same café). NULL if the address is unknown.
            CASE WHEN v.adresse IS NULL THEN NULL
                 ELSE EXISTS (SELECT 1 FROM vie AS n

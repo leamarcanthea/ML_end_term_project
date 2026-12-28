@@ -34,7 +34,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 01036,Valromey-sur-Séran,01,45.882,5.664,town hall,0,1351.0
 01037,Bénonces,01,45.827,5.478,town hall,0,311.0
 01038,Bény,01,46.321,5.284,town hall,0,777.0
-01039,Béon,01,45.847,5.781,town hall of the commune that absorbed it after 2022,1,
 01040,Béréziat,01,46.367,5.046,town hall,0,475.0
 01041,Bettant,01,45.943,5.363,town hall,0,774.0
 01042,Bey,01,46.22,4.846,town hall,0,286.0
@@ -277,7 +276,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 01325,Rignieux-le-Franc,01,45.941,5.19,town hall,0,1180.0
 01328,Romans,01,46.122,5.024,town hall,0,640.0
 01329,Rossillon,01,45.833,5.592,town hall,0,166.0
-01330,Ruffieu,01,45.997,5.692,town hall of the commune that absorbed it after 2022,1,
 01331,Saint-Alban,01,46.094,5.454,town hall,0,195.0
 01332,Saint-André-de-Bâgé,01,46.294,4.917,town hall,0,841.0
 01333,Saint-André-de-Corcy,01,45.928,4.953,town hall,0,3370.0
@@ -466,7 +464,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 02074,Bertaucourt-Epourdon,02,49.627,3.394,town hall,0,601.0
 02075,Berthenicourt,02,49.772,3.382,town hall,0,203.0
 02076,Bertricourt,02,49.396,4.01,town hall,0,159.0
-02077,Berzy-le-Sec,02,49.333,3.335,town hall of the commune that absorbed it after 2022,1,
 02078,Besmé,02,49.54,3.164,town hall,0,166.0
 02079,Besmont,02,49.835,4.123,town hall,0,132.0
 02080,Besny-et-Loizy,02,49.599,3.582,town hall,0,309.0
@@ -691,7 +688,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 02308,Fesmy-le-Sart,02,50.042,3.678,town hall,0,519.0
 02309,Festieux,02,49.522,3.756,town hall,0,704.0
 02310,Fieulaine,02,49.899,3.448,town hall,0,249.0
-02311,Filain,02,49.465,3.546,town hall of the commune that absorbed it after 2022,1,
 02312,La Flamengrie,02,50.005,3.921,town hall,0,1103.0
 02313,Flavigny-le-Grand-et-Beaurain,02,49.894,3.667,town hall,0,420.0
 02315,Flavy-le-Martel,02,49.713,3.191,town hall,0,1701.0
@@ -2620,12 +2616,10 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 08289,Messincourt,08,49.68,5.154,town hall,0,580.0
 08291,Mogues,08,49.652,5.277,town hall,0,228.0
 08293,Moiry,08,49.592,5.276,town hall,0,133.0
-08294,La Moncelle,08,49.676,4.977,town hall of the commune that absorbed it after 2022,1,
 08295,Mondigny,08,49.711,4.638,town hall,0,185.0
 08296,Montcheutin,08,49.291,4.82,town hall,0,110.0
 08297,Montcornet,08,49.83,4.629,town hall,0,300.0
 08298,Montcy-Notre-Dame,08,49.774,4.744,town hall,0,1535.0
-08300,Le Mont-Dieu,08,49.526,4.833,town hall of the commune that absorbed it after 2022,1,
 08301,Montgon,08,49.505,4.714,town hall,0,72.0
 08302,Monthermé,08,49.887,4.731,town hall,0,2138.0
 08303,Monthois,08,49.312,4.708,town hall,0,390.0
@@ -3061,7 +3055,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 09252,Rouze,09,42.73,2.069,town hall,0,83.0
 09253,Sabarat,09,43.1,1.389,town hall,0,361.0
 09254,Saint-Amadou,09,43.111,1.723,town hall,0,283.0
-09255,Saint-Amans,09,43.148,1.576,town hall of the commune that absorbed it after 2022,1,
 09256,Saint-Bauzeil,09,43.077,1.573,town hall,0,52.0
 09257,Sainte-Croix-Volvestre,09,43.126,1.175,town hall,0,649.0
 09258,Saint-Félix-de-Rieutord,09,43.046,1.672,town hall,0,468.0
@@ -3091,7 +3084,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 09283,Savignac-les-Ormeaux,09,42.729,1.818,town hall,0,397.0
 09284,Ségura,09,43.036,1.691,town hall,0,199.0
 09285,Seix,09,42.864,1.202,town hall,0,762.0
-09287,Senconac,09,42.793,1.719,town hall of the commune that absorbed it after 2022,1,
 09289,Lorp-Sentaraille,09,43.008,1.122,town hall,0,1381.0
 09290,Sentein,09,42.875,0.954,town hall,0,175.0
 09291,Sentenac-d'Oust,09,42.877,1.178,town hall,0,110.0
@@ -4077,7 +4069,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 12073,Comps-la-Grand-Ville,12,44.23,2.566,town hall,0,636.0
 12074,Condom-d'Aubrac,12,44.604,2.864,town hall,0,285.0
 12075,Connac,12,44.02,2.601,town hall,0,99.0
-12076,Conques-en-Rouergue,12,,,none,1,
 12077,Cornus,12,43.903,3.179,town hall,0,512.0
 12078,Les Costes-Gozon,12,44.017,2.803,town hall,0,163.0
 12079,Coubisou,12,44.553,2.732,town hall,0,462.0
@@ -4209,6 +4200,7 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 12215,Saint-Christophe-Vallon,12,44.47,2.412,town hall,0,1186.0
 12216,Saint-Côme-d'Olt,12,44.515,2.815,town hall,0,1449.0
 12217,Sainte-Croix,12,44.426,1.966,town hall,0,734.0
+12218,,12,,,none,0,1540.0
 12219,Sainte-Eulalie-d'Olt,12,44.465,2.946,town hall,0,367.0
 12220,Sainte-Eulalie-de-Cernon,12,43.982,3.134,town hall,0,325.0
 12221,Saint-Félix-de-Lunel,12,44.561,2.536,town hall,0,387.0
@@ -4416,7 +4408,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14006,Amayé-sur-Orne,14,49.085,-0.44,town hall,0,1079.0
 14007,Amayé-sur-Seulles,14,49.08,-0.715,town hall,0,215.0
 14009,Amfreville,14,49.248,-0.235,town hall,0,1394.0
-14011,Aurseulles,14,,,none,1,
 14012,Angerville,14,49.243,-0.033,town hall,0,184.0
 14014,Colomby-Anguerny,14,49.266,-0.404,town hall,0,1353.0
 14015,Anisy,14,49.252,-0.392,town hall,0,819.0
@@ -4624,7 +4615,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14297,Gavrus,14,49.118,-0.514,town hall,0,635.0
 14298,Géfosse-Fontenay,14,49.365,-1.094,town hall,0,129.0
 14299,Genneville,14,49.369,0.275,town hall,0,806.0
-14300,Gerrots,14,49.163,-0.016,town hall of the commune that absorbed it after 2022,1,
 14301,Giberville,14,49.181,-0.283,town hall,0,5077.0
 14302,Glanville,14,49.283,0.071,town hall,0,158.0
 14303,Glos,14,49.121,0.282,town hall,0,931.0
@@ -4747,7 +4737,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14476,Olendon,14,48.968,-0.172,town hall,0,190.0
 14478,Orbec,14,49.021,0.405,town hall,0,1975.0
 14480,Osmanville,14,49.33,-1.078,town hall,0,510.0
-14482,Ouézy,14,49.083,-0.105,town hall,0,227.0
 14483,Ouffières,14,49.023,-0.491,town hall,0,200.0
 14484,Ouilly-du-Houley,14,49.168,0.33,town hall,0,256.0
 14486,Ouilly-le-Tesson,14,48.988,-0.22,town hall,0,571.0
@@ -4814,6 +4803,7 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14576,Val-de-Vie,14,48.96,0.176,town hall,0,502.0
 14578,Saint-Gatien-des-Bois,14,49.349,0.186,town hall,0,1295.0
 14579,Seulline,14,49.037,-0.681,town hall,0,1312.0
+14581,,14,,,none,0,1896.0
 14582,Saint-Germain-de-Livet,14,49.075,0.191,town hall,0,688.0
 14586,Saint-Germain-du-Pert,14,49.337,-1.041,town hall,0,148.0
 14587,Saint-Germain-la-Blanche-Herbe,14,49.188,-0.41,town hall,0,2482.0
@@ -4839,7 +4829,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14620,Saint-Martin-aux-Chartrains,14,49.308,0.153,town hall,0,429.0
 14621,Saint-Martin-de-Bienfaite-la-Cressonnière,14,49.044,0.362,town hall,0,536.0
 14622,Saint-Martin-de-Blagny,14,49.252,-0.948,town hall,0,118.0
-14623,Saint-Martin-de-Fontenay,14,49.101,-0.375,town hall of the commune that absorbed it after 2022,1,
 14625,Saint-Martin-de-la-Lieue,14,49.114,0.219,town hall,0,763.0
 14626,Saint-Martin-de-Mailloc,14,49.089,0.299,town hall,0,1040.0
 14627,Saint-Martin-de-Mieux,14,48.87,-0.229,town hall,0,396.0
@@ -4867,7 +4856,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 14663,Saint-Vigor-le-Grand,14,49.279,-0.688,town hall,0,2443.0
 14664,Sallen,14,49.116,-0.827,town hall,0,322.0
 14665,Sallenelles,14,49.265,-0.227,town hall,0,287.0
-14666,Sannerville,14,49.179,-0.225,town hall,0,1905.0
 14667,Saon,14,49.27,-0.859,town hall,0,226.0
 14668,Saonnet,14,49.274,-0.879,town hall,0,325.0
 14669,Sassy,14,48.984,-0.138,town hall,0,217.0
@@ -5308,14 +5296,12 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 16137,Feuillade,16,45.608,0.469,town hall,0,283.0
 16138,Fléac,16,45.665,0.098,town hall,0,3861.0
 16139,Fleurac,16,45.721,-0.084,town hall,0,201.0
-16140,Fontclaireau,16,45.876,0.18,town hall of the commune that absorbed it after 2022,1,
 16141,Fontenille,16,45.918,0.166,town hall,0,353.0
 16142,La Forêt-de-Tessé,16,46.08,0.084,town hall,0,206.0
 16143,Fouquebrune,16,45.527,0.212,town hall,0,714.0
 16144,Fouqueure,16,45.884,0.075,town hall,0,429.0
 16145,Foussignac,16,45.714,-0.124,town hall,0,661.0
 16146,Garat,16,45.626,0.264,town hall,0,2105.0
-16147,Gardes-le-Pontaroux,16,45.5,0.25,town hall of the commune that absorbed it after 2022,1,
 16148,Genac-Bignac,16,45.797,0.026,town hall,0,974.0
 16150,Gensac-la-Pallue,16,45.651,-0.253,town hall,0,1627.0
 16151,Genté,16,45.63,-0.313,town hall,0,924.0
@@ -5385,7 +5371,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 16223,Montbron,16,45.667,0.499,town hall,0,2000.0
 16224,Montmérac,16,45.448,-0.2,town hall,0,730.0
 16225,Montembœuf,16,45.777,0.553,town hall,0,654.0
-16226,Montignac-Charente,16,45.763,0.124,town hall of the commune that absorbed it after 2022,1,
 16227,Montignac-le-Coq,16,45.34,0.222,town hall,0,130.0
 16229,Montjean,16,46.088,0.12,town hall,0,237.0
 16230,Montmoreau,16,45.396,0.131,town hall,0,2403.0
@@ -5395,7 +5380,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 16234,Moulidars,16,45.661,-0.039,town hall,0,662.0
 16236,Mouthiers-sur-Boëme,16,45.554,0.124,town hall,0,2359.0
 16237,Mouton,16,45.89,0.24,town hall,0,223.0
-16238,Moutonneau,16,45.919,0.241,town hall of the commune that absorbed it after 2022,1,
 16239,Mouzon,16,45.805,0.615,town hall,0,142.0
 16240,Nabinaud,16,45.286,0.204,town hall,0,99.0
 16241,Nanclars,16,45.843,0.221,town hall,0,211.0
@@ -5486,7 +5470,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 16352,Saint-Simon,16,45.651,-0.08,town hall,0,233.0
 16353,Saint-Sornin,16,45.692,0.438,town hall,0,844.0
 16354,Sainte-Souline,16,45.38,-0.02,town hall,0,112.0
-16355,Saint-Sulpice-de-Cognac,16,45.744,-0.357,town hall of the commune that absorbed it after 2022,1,
 16356,Saint-Sulpice-de-Ruffec,16,45.939,0.313,town hall,0,45.0
 16357,Saint-Vallier,16,45.292,-0.063,town hall,0,139.0
 16358,Saint-Yrieix-sur-Charente,16,45.675,0.128,town hall,0,7539.0
@@ -5867,7 +5850,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 17331,Saint-Genis-de-Saintonge,17,45.482,-0.568,town hall,0,1282.0
 17332,Saint-Georges-Antignac,17,45.494,-0.504,town hall,0,416.0
 17333,Saint-Georges-de-Didonne,17,45.603,-0.994,town hall,0,5092.0
-17334,Saint-Georges-de-Longuepierre,17,46.012,-0.435,town hall of the commune that absorbed it after 2022,1,
 17335,Saint-Georges-des-Agoûts,17,45.375,-0.647,town hall,0,278.0
 17336,Saint-Georges-des-Coteaux,17,45.764,-0.712,town hall,0,2843.0
 17337,Saint-Georges-d'Oléron,17,45.978,-1.333,town hall,0,4067.0
@@ -6140,7 +6122,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 18128,Limeux,18,47.074,2.109,town hall,0,166.0
 18129,Lissay-Lochy,18,46.972,2.405,town hall,0,231.0
 18130,Loye-sur-Arnon,18,46.653,2.387,town hall,0,305.0
-18131,Lugny-Bourbonnais,18,46.934,2.654,town hall of the commune that absorbed it after 2022,1,
 18132,Lugny-Champagne,18,47.187,2.824,town hall,0,142.0
 18133,Lunery,18,46.936,2.27,town hall,0,1486.0
 18134,Lury-sur-Arnon,18,47.129,2.058,town hall,0,648.0
@@ -6513,13 +6494,11 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 19220,Saint-Martial-de-Gimel,19,45.267,1.873,town hall,0,489.0
 19221,Saint-Martial-Entraygues,19,45.12,1.973,town hall,0,106.0
 19222,Saint-Martin-la-Méanne,19,45.171,1.987,town hall,0,351.0
-19223,Saint-Martin-Sepert,19,45.447,1.521,town hall of the commune that absorbed it after 2022,1,
 19225,Saint-Merd-de-Lapleau,19,45.257,2.084,town hall,0,205.0
 19226,Saint-Merd-les-Oussines,19,45.633,2.04,town hall,0,105.0
 19227,Saint-Mexant,19,45.285,1.657,town hall,0,1330.0
 19228,Saint-Pantaléon-de-Lapleau,19,45.324,2.205,town hall,0,63.0
 19229,Saint-Pantaléon-de-Larche,19,45.141,1.447,town hall,0,5091.0
-19230,Saint-Pardoux-Corbier,19,45.447,1.521,town hall of the commune that absorbed it after 2022,1,
 19231,Saint-Pardoux-la-Croisille,19,45.246,1.983,town hall,0,176.0
 19232,Saint-Pardoux-le-Neuf,19,45.613,2.332,town hall,0,83.0
 19233,Saint-Pardoux-le-Vieux,19,45.606,2.275,town hall,0,293.0
@@ -7297,7 +7276,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 22024,Calanhel,22,48.436,-3.481,town hall,0,245.0
 22025,Callac,22,48.404,-3.428,town hall,0,2312.0
 22026,Calorguen,22,48.409,-2.029,town hall,0,729.0
-22027,Le Cambout,22,48.102,-2.581,town hall of the commune that absorbed it after 2022,1,
 22028,Camlez,22,48.777,-3.306,town hall,0,845.0
 22029,Canihuel,22,48.338,-3.106,town hall,0,350.0
 22030,Caouënnec-Lanvézéac,22,48.705,-3.376,town hall,0,899.0
@@ -7312,7 +7290,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 22040,Coadout,22,48.518,-3.188,town hall,0,532.0
 22041,Coatascorn,22,48.674,-3.251,town hall,0,248.0
 22042,Coatréven,22,48.768,-3.344,town hall,0,489.0
-22043,Coëtlogon,22,48.102,-2.581,town hall of the commune that absorbed it after 2022,1,
 22044,Coëtmieux,22,48.491,-2.601,town hall,0,1869.0
 22045,Cohiniac,22,48.462,-2.951,town hall,0,402.0
 22046,Le Mené,22,48.295,-2.522,town hall,0,6556.0
@@ -7449,8 +7426,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 22197,Pleudihen-sur-Rance,22,48.511,-1.953,town hall,0,2924.0
 22198,Pleumeur-Bodou,22,48.774,-3.517,town hall,0,3848.0
 22199,Pleumeur-Gautier,22,48.804,-3.158,town hall,0,1188.0
-22200,Pléven,22,48.532,-2.268,town hall of the commune that absorbed it after 2022,1,
-22201,Plévenon,22,48.655,-2.331,town hall,0,750.0
 22202,Plévin,22,48.227,-3.504,town hall,0,754.0
 22203,Plœuc-L'Hermitage,22,48.347,-2.757,town hall,0,4103.0
 22204,Ploëzal,22,48.714,-3.204,town hall,0,1229.0
@@ -7547,7 +7522,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 22306,Saint-Judoce,22,48.364,-1.954,town hall,0,594.0
 22307,Saint-Julien,22,48.452,-2.816,town hall,0,2101.0
 22308,Saint-Juvat,22,48.353,-2.045,town hall,0,663.0
-22309,Saint-Launeuc,22,48.191,-2.411,town hall of the commune that absorbed it after 2022,1,
 22310,Saint-Laurent,22,48.62,-3.234,town hall,0,541.0
 22311,Saint-Lormel,22,48.547,-2.231,town hall,0,882.0
 22312,Saint-Maden,22,48.33,-2.075,town hall,0,218.0
@@ -7645,7 +7619,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 23020,Bellegarde-en-Marche,23,45.982,2.295,town hall,0,355.0
 23021,Bénévent-l'Abbaye,23,46.118,1.629,town hall,0,769.0
 23022,Bétête,23,46.359,2.077,town hall,0,389.0
-23023,Blaudeix,23,46.202,2.153,town hall of the commune that absorbed it after 2022,1,
 23024,Blessac,23,45.959,2.128,town hall,0,525.0
 23025,Bonnat,23,46.328,1.904,town hall,0,1357.0
 23026,Bord-Saint-Georges,23,46.262,2.3,town hall,0,368.0
@@ -8632,7 +8605,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25279,Gouhelans,25,47.456,6.355,town hall,0,118.0
 25280,Goumois,25,47.261,6.95,town hall,0,181.0
 25281,Goux-lès-Dambelin,25,47.398,6.669,town hall,0,270.0
-25282,Goux-les-Usiers,25,46.961,6.268,town hall of the commune that absorbed it after 2022,1,
 25283,Goux-sous-Landet,25,47.081,5.934,town hall,0,61.0
 25284,Grand-Charmont,25,47.528,6.823,town hall,0,5873.0
 25285,Grand'Combe-Châteleu,25,47.026,6.57,town hall,0,1491.0
@@ -8644,12 +8616,10 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25293,Granges-Narboz,25,46.879,6.31,town hall,0,1359.0
 25295,Les Grangettes,25,46.828,6.311,town hall,0,334.0
 25296,Les Gras,25,46.995,6.544,town hall,0,817.0
-25297,Le Gratteris,25,47.197,6.161,town hall of the commune that absorbed it after 2022,1,
 25298,Grosbois,25,47.344,6.308,town hall,0,255.0
 25299,Guillon-les-Bains,25,47.319,6.394,town hall,0,108.0
 25300,Guyans-Durnes,25,47.122,6.243,town hall,0,318.0
 25301,Guyans-Vennes,25,47.156,6.572,town hall,0,838.0
-25303,Hauterive-la-Fresse,25,46.992,6.462,town hall of the commune that absorbed it after 2022,1,
 25304,Hérimoncourt,25,47.442,6.882,town hall,0,3508.0
 25305,L'Hôpital-du-Grosbois,25,47.172,6.216,town hall,0,611.0
 25306,L'Hôpital-Saint-Lieffroy,25,47.399,6.457,town hall,0,121.0
@@ -8691,7 +8661,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25344,Longevelle-lès-Russey,25,47.226,6.652,town hall,0,37.0
 25345,Longevelle-sur-Doubs,25,47.452,6.653,town hall,0,646.0
 25346,Longeville,25,47.03,6.226,town hall,0,174.0
-25347,La Longeville,25,46.992,6.462,town hall of the commune that absorbed it after 2022,1,
 25348,Longevilles-Mont-d'Or,25,46.754,6.317,town hall,0,625.0
 25349,Loray,25,47.153,6.497,town hall,0,623.0
 25350,Lougres,25,47.471,6.688,town hall,0,742.0
@@ -8737,7 +8706,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25394,Montenois,25,47.494,6.665,town hall,0,1362.0
 25395,Montfaucon,25,47.236,6.078,town hall,0,1622.0
 25397,Montferrand-le-Château,25,47.184,5.908,town hall,0,2180.0
-25398,Montflovin,25,46.992,6.462,town hall of the commune that absorbed it after 2022,1,
 25400,Montgesoye,25,47.081,6.193,town hall,0,498.0
 25401,Montivernage,25,47.317,6.426,town hall,0,27.0
 25402,Montjoie-le-Château,25,47.35,6.902,town hall,0,23.0
@@ -8862,7 +8830,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25528,Samson,25,47.053,5.879,town hall,0,74.0
 25529,Sancey,25,47.294,6.584,town hall,0,1385.0
 25532,Saône,25,47.225,6.117,town hall,0,3195.0
-25533,Saraz,25,47.008,6.029,town hall of the commune that absorbed it after 2022,1,
 25534,Sarrageois,25,46.725,6.217,town hall,0,197.0
 25535,Saules,25,47.122,6.198,town hall,0,234.0
 25536,Sauvagney,25,47.325,5.905,town hall,0,196.0
@@ -8877,7 +8844,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25546,Silley-Bléfond,25,47.322,6.326,town hall,0,54.0
 25547,Sochaux,25,47.513,6.83,town hall,0,3721.0
 25548,Solemont,25,47.346,6.704,town hall,0,131.0
-25549,Sombacour,25,46.961,6.268,town hall of the commune that absorbed it after 2022,1,
 25550,La Sommette,25,47.192,6.51,town hall,0,238.0
 25551,Soulce-Cernay,25,47.325,6.859,town hall,0,136.0
 25552,Sourans,25,47.408,6.633,town hall,0,113.0
@@ -8938,7 +8904,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 25617,Villars-sous-Dampjoux,25,47.348,6.758,town hall,0,350.0
 25618,Villars-sous-Écot,25,47.422,6.698,town hall,0,332.0
 25619,Les Villedieu,25,46.729,6.249,town hall,0,233.0
-25620,Ville-du-Pont,25,46.992,6.462,town hall of the commune that absorbed it after 2022,1,
 25621,Villeneuve-d'Amont,25,46.939,6.032,town hall,0,213.0
 25622,Villers-Buzon,25,47.227,5.853,town hall,0,312.0
 25623,Villers-Chief,25,47.228,6.441,town hall,0,148.0
@@ -9304,7 +9269,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 26368,Vercheny,26,44.711,5.251,town hall,0,443.0
 26369,Verclause,26,44.38,5.428,town hall,0,68.0
 26370,Vercoiran,26,44.301,5.346,town hall,0,130.0
-26371,Véronne,26,44.698,5.197,town hall of the commune that absorbed it after 2022,1,
 26372,Vers-sur-Méouge,26,44.231,5.57,town hall,0,42.0
 26373,Vesc,26,44.522,5.152,town hall,0,261.0
 26374,Villebois-les-Pins,26,44.317,5.612,town hall,0,22.0
@@ -9368,7 +9332,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 27055,Bérengeville-la-Campagne,27,49.116,1.066,town hall,0,331.0
 27056,Bernay,27,49.089,0.598,town hall,0,9765.0
 27057,Bernienville,27,49.083,1.018,town hall,0,298.0
-27058,Les Trois Lacs,27,49.233,1.339,town hall of the commune that absorbed it after 2022,1,
 27059,Bernouville,27,49.29,1.693,town hall,0,321.0
 27061,Berthouville,27,49.177,0.631,town hall,0,330.0
 27062,Les Monts du Roumois,27,49.296,0.823,town hall,0,1639.0
@@ -9878,6 +9841,7 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 27672,Vascœuil,27,49.444,1.376,town hall,0,306.0
 27673,Vatteville,27,49.276,1.295,town hall,0,175.0
 27674,Vaux-sur-Eure,27,49.041,1.339,town hall,0,272.0
+27676,,27,49.233,1.339,town hall,0,1735.0
 27677,Venon,27,49.173,1.051,town hall,0,389.0
 27678,Les Ventes,27,48.949,1.085,town hall,0,1052.0
 27679,Verneuil d'Avre et d'Iton,27,48.741,0.93,town hall,0,7193.0
@@ -9921,7 +9885,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 28022,Bailleau-l'Évêque,28,48.49,1.396,town hall,0,1175.0
 28023,Bailleau-Armenonville,28,48.532,1.653,town hall,0,1299.0
 28024,Barjouville,28,48.41,1.478,town hall,0,1742.0
-28025,Barmainville,28,48.28,1.941,town hall of the commune that absorbed it after 2022,1,
 28026,Baudreville,28,48.332,1.906,town hall,0,247.0
 28027,La Bazoche-Gouet,28,48.138,0.98,town hall,0,1234.0
 28028,Bazoches-en-Dunois,28,48.102,1.568,town hall,0,263.0
@@ -10137,7 +10100,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 28273,Moulhard,28,48.208,1.044,town hall,0,139.0
 28274,Moutiers,28,48.297,1.774,town hall,0,246.0
 28275,Néron,28,48.602,1.514,town hall,0,687.0
-28276,Neuvy-en-Beauce,28,48.28,1.941,town hall of the commune that absorbed it after 2022,1,
 28277,Neuvy-en-Dunois,28,48.207,1.537,town hall,0,300.0
 28278,Nogent-le-Phaye,28,48.443,1.575,town hall,0,1452.0
 28279,Nogent-le-Roi,28,48.648,1.531,town hall,0,4021.0
@@ -10994,7 +10956,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 30091,Congénies,30,43.777,4.161,town hall,0,1617.0
 30092,Connaux,30,44.092,4.594,town hall,0,1705.0
 30093,Conqueyrac,30,43.946,3.908,town hall,0,117.0
-30094,Corbès,30,44.064,3.927,town hall of the commune that absorbed it after 2022,1,
 30095,Corconne,30,43.873,3.94,town hall,0,620.0
 30096,Cornillon,30,44.218,4.486,town hall,0,897.0
 30097,Courry,30,44.299,4.158,town hall,0,281.0
@@ -11548,7 +11509,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 31296,Lestelle-de-Saint-Martory,31,43.119,0.908,town hall,0,430.0
 31297,Lévignac,31,43.667,1.194,town hall,0,2206.0
 31299,Lherm,31,43.43,1.222,town hall,0,3880.0
-31300,Lieoux,31,43.152,0.771,town hall,0,126.0
 31301,Lilhac,31,43.286,0.81,town hall,0,140.0
 31302,Lodes,31,43.168,0.675,town hall,0,308.0
 31303,Longages,31,43.356,1.237,town hall,0,3392.0
@@ -11904,7 +11864,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 32064,Bretagne-d'Armagnac,32,43.886,0.138,town hall,0,408.0
 32065,Le Brouilh-Monbert,32,43.666,0.393,town hall,0,235.0
 32066,Brugnens,32,43.841,0.726,town hall,0,254.0
-32067,Cabas-Loumassès,32,43.344,0.647,town hall of the commune that absorbed it after 2022,1,
 32068,Cadeilhan,32,43.828,0.771,town hall,0,150.0
 32069,Cadeillan,32,43.42,0.846,town hall,0,85.0
 32070,Cahuzac-sur-Adour,32,43.639,-0.022,town hall,0,204.0
@@ -12092,7 +12051,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 32256,Mirande,32,43.514,0.401,town hall,0,3457.0
 32257,Mirannes,32,43.619,0.383,town hall,0,67.0
 32258,Mirepoix,32,43.745,0.672,town hall,0,227.0
-32260,Monbardon,32,43.344,0.647,town hall of the commune that absorbed it after 2022,1,
 32261,Monblanc,32,43.464,0.991,town hall,0,394.0
 32262,Monbrun,32,43.662,1.026,town hall,0,394.0
 32263,Moncassin,32,43.454,0.479,town hall,0,123.0
@@ -12245,7 +12203,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 32410,Samatan,32,43.492,0.931,town hall,0,2517.0
 32411,Sansan,32,43.53,0.609,town hall,0,102.0
 32412,Saramon,32,43.523,0.765,town hall,0,864.0
-32413,Sarcos,32,43.344,0.647,town hall of the commune that absorbed it after 2022,1,
 32414,Sarragachies,32,43.683,-0.053,town hall,0,217.0
 32415,Sarraguzan,32,43.357,0.337,town hall,0,88.0
 32416,Sarrant,32,43.774,0.93,town hall,0,358.0
@@ -12695,7 +12652,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 33406,Saint-Genès-de-Castillon,33,44.898,-0.063,town hall,0,361.0
 33407,Saint-Genès-de-Fronsac,33,45.025,-0.357,town hall,0,994.0
 33408,Saint-Genès-de-Lombaud,33,44.753,-0.382,town hall,0,394.0
-33409,Saint-Genis-du-Bois,33,44.678,-0.246,town hall of the commune that absorbed it after 2022,1,
 33411,Saint-Germain-de-Grave,33,44.624,-0.22,town hall,0,144.0
 33412,Saint-Germain-d'Esteuil,33,45.288,-0.866,town hall,0,1365.0
 33413,Saint-Germain-du-Puch,33,44.857,-0.322,town hall,0,2304.0
@@ -12928,7 +12884,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 34090,Le Crès,34,43.65,3.938,town hall,0,9226.0
 34091,Le Cros,34,43.869,3.364,town hall,0,60.0
 34092,Cruzy,34,43.355,2.941,town hall,0,992.0
-34093,Dio-et-Valquières,34,43.709,3.195,town hall of the commune that absorbed it after 2022,1,
 34094,Espondeilhan,34,43.439,3.262,town hall,0,1268.0
 34095,Fabrègues,34,43.55,3.779,town hall,0,7447.0
 34096,Faugères,34,43.565,3.191,town hall,0,548.0
@@ -13279,7 +13234,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 35109,Étrelles,35,48.06,-1.194,town hall,0,2703.0
 35110,Feins,35,48.328,-1.64,town hall,0,1074.0
 35111,Le Ferré,35,48.491,-1.294,town hall,0,732.0
-35112,Fleurigné,35,48.348,-1.1,town hall of the commune that absorbed it after 2022,1,
 35114,Forges-la-Forêt,35,47.861,-1.28,town hall,0,268.0
 35115,Fougères,35,48.352,-1.204,town hall,0,20307.0
 35116,La Fresnais,35,48.595,-1.844,town hall,0,2509.0
@@ -13469,7 +13423,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 35314,Saint-Suliac,35,48.569,-1.971,town hall,0,1018.0
 35315,Saint-Sulpice-la-Forêt,35,48.219,-1.579,town hall,0,1580.0
 35316,Saint-Sulpice-des-Landes,35,47.766,-1.621,town hall,0,820.0
-35317,Saint-Symphorien,35,48.292,-1.821,town hall,0,625.0
 35318,Saint-Thual,35,48.336,-1.934,town hall,0,996.0
 35319,Saint-Thurial,35,48.029,-1.932,town hall,0,2184.0
 35320,Saint-Uniac,35,48.174,-2.03,town hall,0,513.0
@@ -14939,7 +14892,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 39471,Ruffey-sur-Seille,39,46.744,5.494,town hall,0,738.0
 39472,Rye,39,46.871,5.429,town hall,0,222.0
 39473,Saffloz,39,46.669,5.848,town hall,0,91.0
-39474,Sainte-Agnès,39,46.6,5.48,town hall of the commune that absorbed it after 2022,1,
 39475,Saint-Amour,39,46.436,5.343,town hall,0,2349.0
 39476,Saint-Aubin,39,47.032,5.33,town hall,0,1871.0
 39477,Saint-Baraing,39,46.983,5.43,town hall,0,257.0
@@ -14998,7 +14950,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 39545,Le Vaudioux,39,46.692,5.923,town hall,0,168.0
 39546,Vaudrey,39,46.98,5.624,town hall,0,355.0
 39547,Vaux-lès-Saint-Claude,39,46.357,5.736,town hall,0,678.0
-39548,Vaux-sur-Poligny,39,46.834,5.702,town hall of the commune that absorbed it after 2022,1,
 39550,Verges,39,46.653,5.682,town hall,0,204.0
 39551,Véria,39,46.451,5.423,town hall,0,111.0
 39552,Vernantois,39,46.628,5.575,town hall,0,298.0
@@ -15692,7 +15643,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 42069,Commelle-Vernay,42,46.0,4.059,town hall,0,3050.0
 42070,Cordelle,42,45.946,4.061,town hall,0,941.0
 42071,Le Coteau,42,46.029,4.089,town hall,0,6845.0
-42072,La Côte-en-Couzan,42,45.793,3.843,town hall of the commune that absorbed it after 2022,1,
 42073,Cottance,42,45.794,4.298,town hall,0,755.0
 42074,Coutouvre,42,46.073,4.213,town hall,0,1085.0
 42075,Craintilleux,42,45.585,4.235,town hall,0,1342.0
@@ -15727,7 +15677,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 42106,Grézolles,42,45.864,3.952,town hall,0,235.0
 42107,Gumières,42,45.532,3.987,town hall,0,325.0
 42108,L'Hôpital-le-Grand,42,45.593,4.198,town hall,0,1053.0
-42109,L'Hôpital-sous-Rochefort,42,45.76,3.942,town hall of the commune that absorbed it after 2022,1,
 42110,L'Horme,42,45.486,4.543,town hall,0,4806.0
 42112,Jarnosse,42,46.109,4.233,town hall,0,410.0
 42113,Jas,42,45.746,4.309,town hall,0,243.0
@@ -15864,7 +15813,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 42248,Saint-Just-en-Chevalet,42,45.914,3.846,town hall,0,1169.0
 42249,Saint-Just-la-Pendue,42,45.893,4.241,town hall,0,1635.0
 42251,Saint-Laurent-la-Conche,42,45.684,4.209,town hall,0,573.0
-42252,Saint-Laurent-Rochefort,42,45.76,3.942,town hall of the commune that absorbed it after 2022,1,
 42253,Saint-Léger-sur-Roanne,42,46.04,4.001,town hall,0,1170.0
 42254,Saint-Marcel-de-Félines,42,45.869,4.191,town hall,0,827.0
 42255,Saint-Marcel-d'Urfé,42,45.871,3.886,town hall,0,268.0
@@ -16939,7 +16887,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 46214,Parnac,46,44.489,1.317,town hall,0,382.0
 46215,Payrac,46,44.796,1.472,town hall,0,669.0
 46216,Payrignac,46,44.756,1.351,town hall,0,651.0
-46217,Pern,46,44.36,1.406,town hall of the commune that absorbed it after 2022,1,
 46218,Pescadoires,46,44.504,1.157,town hall,0,184.0
 46219,Peyrilles,46,44.62,1.416,town hall,0,347.0
 46220,Pinsac,46,44.855,1.512,town hall,0,769.0
@@ -17208,7 +17155,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 47160,Masquières,47,44.407,1.054,town hall,0,171.0
 47161,Massels,47,44.319,0.854,town hall,0,120.0
 47162,Massoulès,47,44.339,0.868,town hall,0,194.0
-47163,Mauvezin-sur-Gupie,47,44.556,0.166,town hall,0,613.0
 47164,Mazières-Naresse,47,44.652,0.704,town hall,0,96.0
 47165,Meilhan-sur-Garonne,47,44.519,0.032,town hall,0,1326.0
 47167,Mézin,47,44.056,0.256,town hall,0,1433.0
@@ -17559,7 +17505,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 49064,Chambellay,49,47.69,-0.683,town hall,0,411.0
 49067,Chenillé-Champteussé,49,47.667,-0.656,town hall,0,336.0
 49068,Champtocé-sur-Loire,49,47.412,-0.865,town hall,0,1829.0
-49069,Orée d'Anjou,49,,,none,1,
 49070,Chanteloup-les-Bois,49,47.095,-0.685,town hall,0,734.0
 49076,La Chapelle-Saint-Laud,49,47.615,-0.325,town hall,0,837.0
 49080,Les Hauts-d'Anjou,49,47.681,-0.488,town hall,0,8751.0
@@ -17581,6 +17526,7 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 49121,Dénezé-sous-Doué,49,47.246,-0.276,town hall,0,444.0
 49123,Distré,49,47.223,-0.113,town hall,0,1806.0
 49125,Doué-en-Anjou,49,47.194,-0.275,town hall,0,11029.0
+49126,,49,,,none,0,17162.0
 49127,Durtal,49,47.671,-0.244,town hall,0,3386.0
 49129,Écouflant,49,47.528,-0.53,town hall,0,4749.0
 49130,Écuillé,49,47.615,-0.562,town hall,0,655.0
@@ -17661,7 +17607,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 49308,Saint-Melaine-sur-Aubance,49,47.371,-0.497,town hall,0,2216.0
 49310,Saint-Paul-du-Bois,49,47.08,-0.544,town hall,0,598.0
 49311,Saint-Philbert-du-Peuple,49,47.393,-0.044,town hall,0,1307.0
-49321,Saint-Sigismond,49,47.404,-0.921,town hall of the commune that absorbed it after 2022,1,
 49323,Verrières-en-Anjou,49,47.52,-0.471,town hall,0,8116.0
 49326,Sarrigné,49,47.502,-0.383,town hall,0,935.0
 49328,Saumur,49,47.26,-0.076,town hall,0,26241.0
@@ -17703,7 +17648,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 50006,Amigny,50,49.156,-1.18,town hall,0,151.0
 50008,Anctoville-sur-Boscq,50,48.845,-1.533,town hall,0,435.0
 50013,Anneville-en-Saire,50,49.636,-1.287,town hall,0,370.0
-50015,Annoville,50,48.951,-1.527,town hall of the commune that absorbed it after 2022,1,
 50016,Appeville,50,49.322,-1.344,town hall,0,200.0
 50019,Aucey-la-Plaine,50,48.528,-1.477,town hall,0,412.0
 50021,Audouville-la-Hubert,50,49.411,-1.242,town hall,0,78.0
@@ -18201,7 +18145,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 51060,Bignicourt-sur-Saulx,51,48.765,4.776,town hall,0,153.0
 51061,Billy-le-Grand,51,49.108,4.232,town hall,0,149.0
 51062,Binarville,51,49.241,4.894,town hall,0,82.0
-51063,Binson-et-Orquigny,51,49.083,3.799,town hall of the commune that absorbed it after 2022,1,
 51065,Blacy,51,48.727,4.556,town hall,0,614.0
 51066,Blaise-sous-Arzillières,51,48.672,4.584,town hall,0,316.0
 51068,Blesme,51,48.726,4.776,town hall,0,193.0
@@ -18330,11 +18273,9 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 51198,Crugny,51,49.258,3.739,town hall,0,675.0
 51199,Cuchery,51,49.131,3.824,town hall,0,412.0
 51200,Cuis,51,48.997,3.967,town hall,0,368.0
-51201,Cuisles,51,49.128,3.773,town hall,0,133.0
 51202,Cumières,51,49.072,3.926,town hall,0,685.0
 51203,Cuperly,51,49.062,4.431,town hall,0,216.0
 51204,Damery,51,49.073,3.878,town hall,0,1322.0
-51205,Dampierre-au-Temple,51,49.057,4.385,town hall of the commune that absorbed it after 2022,1,
 51206,Dampierre-le-Château,51,49.01,4.793,town hall,0,112.0
 51208,Dampierre-sur-Moivre,51,48.894,4.559,town hall,0,107.0
 51210,Dizy,51,49.064,3.968,town hall,0,1482.0
@@ -18732,7 +18673,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 51634,Villers-le-Château,51,48.96,4.268,town hall,0,299.0
 51635,Villers-le-Sec,51,48.812,4.852,town hall,0,109.0
 51636,Villers-Marmery,51,49.135,4.196,town hall,0,579.0
-51637,Villers-sous-Châtillon,51,49.083,3.799,town hall of the commune that absorbed it after 2022,1,
 51638,Villeseneux,51,48.841,4.146,town hall,0,199.0
 51639,La Ville-sous-Orbais,51,48.962,3.678,town hall,0,41.0
 51640,Ville-sur-Tourbe,51,49.187,4.787,town hall,0,216.0
@@ -18782,7 +18722,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52029,Autigny-le-Grand,52,48.474,5.136,town hall,0,130.0
 52030,Autigny-le-Petit,52,48.482,5.136,town hall,0,57.0
 52031,Autreville-sur-la-Renne,52,48.116,4.977,town hall,0,386.0
-52033,Avrecourt,52,47.963,5.538,town hall,0,117.0
 52034,Bailly-aux-Forges,52,48.459,4.915,town hall,0,127.0
 52035,Baissey,52,47.752,5.251,town hall,0,167.0
 52037,Bannes,52,47.904,5.398,town hall,0,360.0
@@ -18852,7 +18791,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52121,Chaumont,52,48.111,5.14,town hall,0,20827.0
 52122,Chaumont-la-Ville,52,48.146,5.65,town hall,0,109.0
 52123,Chevillon,52,48.529,5.131,town hall,0,1244.0
-52124,Chézeaux,52,47.877,5.649,town hall,0,76.0
 52125,Chamarandes-Choignes,52,48.107,5.171,town hall,0,1039.0
 52126,Choilley-Dardenay,52,47.662,5.353,town hall,0,162.0
 52127,Choiseul,52,48.058,5.57,town hall,0,80.0
@@ -18962,7 +18900,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52260,Lamancine,52,48.209,5.116,town hall,0,124.0
 52264,Laneuvelle,52,47.924,5.672,town hall,0,69.0
 52265,Bayard-sur-Marne,52,48.551,5.076,town hall,0,1260.0
-52266,Laneuville-à-Rémy,52,48.473,4.883,town hall,0,68.0
 52267,Laneuville-au-Pont,52,48.63,4.857,town hall,0,233.0
 52269,Langres,52,47.866,5.331,town hall,0,7421.0
 52271,Lanques-sur-Rognon,52,48.088,5.37,town hall,0,213.0
@@ -18972,7 +18909,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52275,Lavernoy,52,47.919,5.568,town hall,0,74.0
 52276,Laville-aux-Bois,52,48.095,5.229,town hall,0,238.0
 52277,Lavilleneuve,52,48.039,5.509,town hall,0,57.0
-52278,Lavilleneuve-au-Roi,52,48.161,4.926,town hall,0,69.0
 52280,Lecey,52,47.862,5.438,town hall,0,196.0
 52282,Leffonds,52,47.971,5.166,town hall,0,344.0
 52284,Leschères-sur-le-Blaiseron,52,48.338,5.038,town hall,0,87.0
@@ -19114,7 +19050,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52461,Sarrey,52,48.003,5.427,town hall,0,363.0
 52463,Saudron,52,48.492,5.33,town hall,0,40.0
 52464,Saulles,52,47.71,5.518,town hall,0,50.0
-52465,Saulxures,52,47.955,5.587,town hall,0,137.0
 52467,Savigny,52,47.716,5.648,town hall,0,58.0
 52468,Semilly,52,48.259,5.459,town hall,0,94.0
 52469,Semoutiers-Montsaon,52,48.06,5.058,town hall,0,757.0
@@ -19138,7 +19073,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 52492,Torcenay,52,47.814,5.465,town hall,0,546.0
 52493,Tornay,52,47.7,5.608,town hall,0,29.0
 52494,Treix,52,48.147,5.188,town hall,0,213.0
-52495,Trémilly,52,48.366,4.782,town hall,0,82.0
 52497,Troisfontaines-la-Ville,52,48.542,5.024,town hall,0,431.0
 52499,Vaillant,52,47.711,5.152,town hall,0,46.0
 52500,Valcourt,52,48.617,4.905,town hall,0,596.0
@@ -20072,7 +20006,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 55065,Boureuilles,55,49.196,5.043,town hall,0,118.0
 55066,Bovée-sur-Barboure,55,48.645,5.511,town hall,0,133.0
 55067,Boviolles,55,48.648,5.418,town hall,0,99.0
-55068,Brabant-en-Argonne,55,49.124,5.136,town hall,0,98.0
 55069,Brabant-le-Roi,55,48.845,4.982,town hall,0,221.0
 55070,Brabant-sur-Meuse,55,49.272,5.311,town hall,0,118.0
 55071,Brandeville,55,49.392,5.303,town hall,0,165.0
@@ -20085,7 +20018,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 55079,Brillon-en-Barrois,55,48.712,5.095,town hall,0,704.0
 55080,Brixey-aux-Chanoines,55,48.474,5.715,town hall,0,77.0
 55081,Brizeaux,55,49.005,5.054,town hall,0,63.0
-55082,Brocourt-en-Argonne,55,49.116,5.166,town hall,0,46.0
 55083,Brouennes,55,49.517,5.264,town hall,0,149.0
 55084,Broussey-en-Blois,55,48.639,5.549,town hall,0,57.0
 55085,Broussey-Raulecourt,55,48.825,5.703,town hall,0,283.0
@@ -20130,7 +20062,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 55133,Couvertpuis,55,48.582,5.302,town hall,0,79.0
 55134,Couvonges,55,48.774,5.026,town hall,0,156.0
 55137,Cuisy,55,49.268,5.179,town hall,0,48.0
-55138,Culey,55,48.755,5.267,town hall,0,122.0
 55139,Cumières-le-Mort-Homme,55,49.231,5.281,town hall,0,0.0
 55140,Cunel,55,49.336,5.115,town hall,0,23.0
 55141,Dagonville,55,48.793,5.394,town hall,0,88.0
@@ -21861,7 +21792,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 59067,Bergues,59,50.969,2.434,town hall,0,3525.0
 59068,Berlaimont,59,50.202,3.815,town hall,0,3159.0
 59069,Bermerain,59,50.253,3.531,town hall,0,778.0
-59070,Bermeries,59,50.279,3.734,town hall of the commune that absorbed it after 2022,1,
 59071,Bersée,59,50.48,3.143,town hall,0,2318.0
 59072,Bersillies,59,50.32,4.005,town hall,0,237.0
 59073,Berthen,59,50.781,2.695,town hall,0,627.0
@@ -23134,7 +23064,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 61013,Aunay-les-Bois,61,48.543,0.291,town hall,0,138.0
 61014,Aunou-le-Faucon,61,48.722,0.048,town hall,0,246.0
 61015,Aunou-sur-Orne,61,48.612,0.228,town hall,0,283.0
-61017,Les Authieux-du-Puits,61,48.7,0.284,town hall of the commune that absorbed it after 2022,1,
 61018,Avernes-Saint-Gourgon,61,48.94,0.321,town hall,0,71.0
 61020,Avoine,61,48.672,-0.096,town hall,0,219.0
 61021,Avrilly,61,48.538,-0.614,town hall,0,92.0
@@ -23260,10 +23189,8 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 61182,Gandelain,61,48.479,-0.088,town hall,0,408.0
 61183,Gâprée,61,48.623,0.291,town hall,0,142.0
 61187,Les Genettes,61,48.664,0.569,town hall,0,160.0
-61188,La Genevraie,61,48.7,0.284,town hall of the commune that absorbed it after 2022,1,
 61189,Giel-Courteilles,61,48.764,-0.197,town hall,0,488.0
 61190,Ginai,61,48.747,0.218,town hall,0,74.0
-61192,Godisson,61,48.7,0.284,town hall of the commune that absorbed it after 2022,1,
 61193,La Gonfrière,61,48.818,0.471,town hall,0,271.0
 61194,Monts-sur-Orne,61,48.732,-0.094,town hall,0,874.0
 61195,Le Grais,61,48.639,-0.329,town hall,0,208.0
@@ -23355,7 +23282,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 61307,Neuville-sur-Touques,61,48.858,0.283,town hall,0,229.0
 61308,Neuvy-au-Houlme,61,48.817,-0.199,town hall,0,195.0
 61309,Perche en Nocé,61,48.38,0.681,town hall,0,1956.0
-61310,Nonant-le-Pin,61,48.7,0.284,town hall of the commune that absorbed it after 2022,1,
 61314,Occagnes,61,48.78,-0.074,town hall,0,671.0
 61316,Ommoy,61,48.855,-0.023,town hall,0,117.0
 61317,Orgères,61,48.763,0.342,town hall,0,180.0
@@ -23954,7 +23880,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 62458,Houlle,62,50.796,2.174,town hall,0,1116.0
 62459,Houvin-Houvigneul,62,50.298,2.383,town hall,0,247.0
 62460,Hubersent,62,50.581,1.727,town hall,0,272.0
-62461,Huby-Saint-Leu,62,50.373,2.037,town hall of the commune that absorbed it after 2022,1,
 62462,Huclier,62,50.429,2.357,town hall,0,152.0
 62463,Hucqueliers,62,50.569,1.907,town hall,0,494.0
 62464,Hulluch,62,50.484,2.818,town hall,0,3371.0
@@ -24041,7 +23966,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 62546,Maninghen-Henne,62,50.768,1.668,town hall,0,336.0
 62547,Marant,62,50.467,1.845,town hall,0,73.0
 62548,Marck,62,50.949,1.956,town hall,0,10467.0
-62549,Marconne,62,50.373,2.037,town hall of the commune that absorbed it after 2022,1,
 62550,Marconnelle,62,50.373,2.018,town hall,0,1090.0
 62551,Marenla,62,50.446,1.864,town hall,0,283.0
 62552,Maresquel-Ecquemicourt,62,50.408,1.935,town hall,0,1070.0
@@ -24232,7 +24156,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 62740,Sains-lès-Pernes,62,50.476,2.358,town hall,0,294.0
 62741,Saint-Amand,62,50.164,2.558,town hall,0,122.0
 62742,Saint-Aubin,62,50.457,1.667,town hall,0,289.0
-62743,Sainte-Austreberthe,62,50.373,2.037,town hall of the commune that absorbed it after 2022,1,
 62744,Sainte-Catherine,62,50.305,2.764,town hall,0,3471.0
 62745,Saint-Denœux,62,50.473,1.906,town hall,0,173.0
 62746,Saint-Étienne-au-Mont,62,50.682,1.625,town hall,0,5029.0
@@ -24335,7 +24258,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 62844,Verchocq,62,50.564,2.035,town hall,0,665.0
 62845,Verlincthun,62,50.629,1.678,town hall,0,516.0
 62846,Vermelles,62,50.488,2.746,town hall,0,4729.0
-62847,Verquigneul,62,50.502,2.665,town hall,0,1978.0
 62848,Verquin,62,50.503,2.64,town hall,0,3445.0
 62849,Verton,62,50.402,1.65,town hall,0,2571.0
 62850,Vieil-Hesdin,62,50.358,2.099,town hall,0,351.0
@@ -24718,7 +24640,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 63327,Saint-Bonnet-près-Riom,63,45.928,3.112,town hall,0,2110.0
 63328,Sainte-Catherine,63,45.451,3.475,town hall,0,57.0
 63329,Sainte-Christine,63,46.067,2.834,town hall,0,122.0
-63330,Saint-Cirgues-sur-Couze,63,45.554,3.149,town hall of the commune that absorbed it after 2022,1,
 63331,Saint-Clément-de-Valorgue,63,45.501,3.922,town hall,0,239.0
 63332,Saint-Clément-de-Régnat,63,45.999,3.298,town hall,0,516.0
 63333,Saint-Denis-Combarnazat,63,45.983,3.348,town hall,0,248.0
@@ -25388,7 +25309,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 64538,Uhart-Cize,64,43.164,-1.244,town hall,0,816.0
 64539,Uhart-Mixe,64,43.279,-1.022,town hall,0,213.0
 64540,Urcuit,64,43.486,-1.337,town hall,0,3047.0
-64541,Urdès,64,43.413,-0.62,town hall of the commune that absorbed it after 2022,1,
 64542,Urdos,64,42.872,-0.555,town hall,0,71.0
 64543,Urepel,64,43.07,-1.416,town hall,0,271.0
 64544,Urost,64,43.339,-0.148,town hall,0,77.0
@@ -26152,7 +26072,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 67054,Bolsenheim,67,48.42,7.609,town hall,0,577.0
 67055,Boofzheim,67,48.332,7.68,town hall,0,1379.0
 67056,Bootzheim,67,48.188,7.572,town hall,0,795.0
-67057,Bosselshausen,67,48.806,7.51,town hall,0,180.0
 67058,Bossendorf,67,48.781,7.56,town hall,0,379.0
 67059,Bourg-Bruche,67,48.359,7.135,town hall,0,378.0
 67060,Bourgheim,67,48.418,7.496,town hall,0,650.0
@@ -27087,6 +27006,7 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 69111,Légny,69,45.909,4.583,town hall,0,685.0
 69112,Lentilly,69,45.819,4.663,town hall,0,6623.0
 69113,Létra,69,45.962,4.524,town hall,0,901.0
+69114,,69,,,none,0,4185.0
 69115,Limas,69,45.975,4.707,town hall,0,4750.0
 69116,Limonest,69,45.836,4.771,town hall,0,4012.0
 69117,Lissieu,69,45.865,4.742,town hall,0,3181.0
@@ -27118,13 +27038,11 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 69148,Orliénas,69,45.66,4.719,town hall,0,2675.0
 69149,Oullins,69,45.714,4.807,town hall,0,38168.0
 69151,Le Perréon,69,46.063,4.6,town hall,0,1500.0
-69152,Pierre-Bénite,69,45.714,4.807,town hall of the commune that absorbed it after 2022,1,
 69153,Poleymieux-au-Mont-d'Or,69,45.856,4.8,town hall,0,1412.0
 69154,Pollionnay,69,45.764,4.661,town hall,0,2958.0
 69155,Pomeys,69,45.65,4.443,town hall,0,1126.0
 69156,Pommiers,69,45.956,4.694,town hall,0,2618.0
 69157,Vindry-sur-Turdine,69,45.875,4.49,town hall,0,5305.0
-69159,Porte des Pierres Dorées,69,,,none,1,
 69160,Poule-les-Écharmeaux,69,46.149,4.456,town hall,0,1023.0
 69161,Propières,69,46.193,4.437,town hall,0,484.0
 69162,Quincié-en-Beaujolais,69,46.117,4.613,town hall,0,1408.0
@@ -27495,7 +27413,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 70261,Frotey-lès-Vesoul,70,47.621,6.182,town hall,0,1354.0
 70262,Genevreuille,70,47.671,6.377,town hall,0,148.0
 70263,Genevrey,70,47.725,6.323,town hall,0,247.0
-70264,Georfans,70,47.517,6.541,town hall of the commune that absorbed it after 2022,1,
 70265,Germigney,70,47.377,5.547,town hall,0,145.0
 70267,Gevigney-et-Mercey,70,47.799,5.931,town hall,0,532.0
 70268,Gézier-et-Fontenelay,70,47.357,5.897,town hall,0,219.0
@@ -27738,7 +27655,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 70527,Vaux-le-Moncelot,70,47.473,5.902,town hall,0,78.0
 70528,Velesmes-Échevanne,70,47.42,5.701,town hall,0,491.0
 70529,Velet,70,47.428,5.567,town hall,0,369.0
-70530,Vellechevreux-et-Courbenans,70,47.517,6.541,town hall of the commune that absorbed it after 2022,1,
 70531,Velleclaire,70,47.431,5.861,town hall,0,100.0
 70532,Vellefaux,70,47.554,6.135,town hall,0,539.0
 70533,Vellefrey-et-Vellefrange,70,47.429,5.832,town hall,0,108.0
@@ -27762,7 +27678,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 70553,Villargent,70,47.544,6.485,town hall,0,117.0
 70554,Villars-le-Pautel,70,47.895,5.935,town hall,0,175.0
 70555,La Villedieu-en-Fontenette,70,47.772,6.197,town hall,0,167.0
-70557,Villefrancon,70,47.393,5.76,town hall of the commune that absorbed it after 2022,1,
 70558,La Villeneuve-Bellenoye-et-la-Maize,70,47.708,6.249,town hall,0,160.0
 70559,Villeparois,70,47.656,6.181,town hall,0,194.0
 70560,Villers-Bouton,70,47.45,5.978,town hall,0,178.0
@@ -27913,7 +27828,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 71128,Chiddes,71,46.454,4.518,town hall,0,84.0
 71129,Chissey-en-Morvan,71,47.119,4.225,town hall,0,308.0
 71130,Chissey-lès-Mâcon,71,46.525,4.74,town hall,0,235.0
-71131,Ciel,71,46.899,5.022,town hall of the commune that absorbed it after 2022,1,
 71132,Ciry-le-Noble,71,46.605,4.298,town hall,0,2177.0
 71133,La Clayette,71,46.29,4.304,town hall,0,1563.0
 71134,Navour-sur-Grosne,71,46.364,4.583,town hall,0,660.0
@@ -28259,7 +28173,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 71489,Saint-Vincent-en-Bresse,71,46.666,5.061,town hall,0,586.0
 71490,Saint-Vincent-Bragny,71,46.534,4.126,town hall,0,989.0
 71491,Saint-Yan,71,46.411,4.038,town hall,0,1113.0
-71492,Saint-Ythaire,71,46.548,4.621,town hall of the commune that absorbed it after 2022,1,
 71493,Saisy,71,46.96,4.549,town hall,0,350.0
 71494,La Salle,71,46.407,4.87,town hall,0,506.0
 71495,Salornay-sur-Guye,71,46.519,4.597,town hall,0,864.0
@@ -28614,7 +28527,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 72282,Saint-Georges-le-Gaultier,72,48.297,-0.106,town hall,0,517.0
 72283,Saint-Germain-d'Arcé,72,47.624,0.291,town hall,0,337.0
 72286,Saint-Gervais-de-Vic,72,47.886,0.74,town hall,0,383.0
-72287,Saint-Gervais-en-Belin,72,47.879,0.228,town hall of the commune that absorbed it after 2022,1,
 72289,Sainte-Jamme-sur-Sarthe,72,48.14,0.167,town hall,0,1950.0
 72290,Saint-Jean-d'Assé,72,48.151,0.119,town hall,0,1790.0
 72291,Saint-Jean-de-la-Motte,72,47.743,0.056,town hall,0,955.0
@@ -28624,7 +28536,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 72295,Saint-Longis,72,48.356,0.346,town hall,0,509.0
 72296,Saint-Maixent,72,48.09,0.653,town hall,0,741.0
 72297,Saint-Marceau,72,48.179,0.125,town hall,0,530.0
-72298,Saint-Mars-de-Locquenay,72,47.932,0.469,town hall of the commune that absorbed it after 2022,1,
 72299,Saint-Mars-d'Outillé,72,47.87,0.332,town hall,0,2483.0
 72300,Saint-Mars-la-Brière,72,48.03,0.375,town hall,0,2681.0
 72302,Saint-Martin-des-Monts,72,48.149,0.597,town hall,0,178.0
@@ -29343,7 +29254,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 76092,Beuzevillette,76,49.571,0.536,town hall,0,606.0
 76093,Bézancourt,76,49.442,1.623,town hall,0,358.0
 76094,Bierville,76,49.538,1.27,town hall,0,315.0
-76095,Bihorel,76,49.454,1.116,town hall,0,8316.0
 76096,Biville-la-Baignarde,76,49.721,1.048,town hall,0,661.0
 76097,Biville-la-Rivière,76,49.774,0.929,town hall,0,103.0
 76099,Blacqueville,76,49.562,0.865,town hall,0,660.0
@@ -29589,7 +29499,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 76355,Héricourt-en-Caux,76,49.697,0.7,town hall,0,941.0
 76356,Hermanville,76,49.818,0.986,town hall,0,111.0
 76357,Hermeville,76,49.597,0.264,town hall,0,362.0
-76358,Le Héron,76,49.477,1.427,town hall of the commune that absorbed it after 2022,1,
 76359,Héronchelles,76,49.529,1.383,town hall,0,149.0
 76360,Heugleville-sur-Scie,76,49.732,1.099,town hall,0,636.0
 76361,Heuqueville,76,49.616,0.146,town hall,0,717.0
@@ -29825,7 +29734,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 76598,Saint-Léger-aux-Bois,76,49.834,1.611,town hall,0,474.0
 76599,Saint-Léger-du-Bourg-Denis,76,49.433,1.157,town hall,0,3633.0
 76600,Saint-Léonard,76,49.739,0.358,town hall,0,1693.0
-76601,Saint-Lucien,76,49.509,1.448,town hall,0,234.0
 76602,Saint-Maclou-de-Folleville,76,49.68,1.107,town hall,0,604.0
 76603,Saint-Maclou-la-Brière,76,49.654,0.465,town hall,0,476.0
 76604,Saint-Mards,76,49.759,1.012,town hall,0,179.0
@@ -30772,7 +30680,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 79057,Brioux-sur-Boutonne,79,46.141,-0.22,town hall,0,1440.0
 79058,Brûlain,79,46.204,-0.32,town hall,0,735.0
 79059,Le Busseau,79,46.58,-0.595,town hall,0,734.0
-79060,Caunay,79,46.135,0.106,town hall of the commune that absorbed it after 2022,1,
 79061,Celles-sur-Belle,79,46.26,-0.213,town hall,0,3829.0
 79062,Cerizay,79,46.821,-0.67,town hall,0,4793.0
 79063,Val en Vignes,79,47.046,-0.354,town hall,0,2020.0
@@ -30868,7 +30775,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 79176,Ménigoute,79,46.497,-0.058,town hall,0,846.0
 79177,Messé,79,46.263,0.114,town hall,0,220.0
 79179,Moncoutant-sur-Sèvre,79,46.721,-0.589,town hall,0,5121.0
-79180,Montalembert,79,46.135,0.106,town hall of the commune that absorbed it after 2022,1,
 79183,Montravers,79,46.829,-0.718,town hall,0,365.0
 79184,La Mothe-Saint-Héray,79,46.36,-0.113,town hall,0,1652.0
 79185,Aigondigné,79,46.295,-0.288,town hall,0,4710.0
@@ -30884,12 +30790,10 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 79202,Parthenay,79,46.649,-0.251,town hall,0,10140.0
 79203,Pas-de-Jeu,79,46.975,-0.047,town hall,0,341.0
 79204,Périgné,79,46.187,-0.254,town hall,0,932.0
-79205,Pers,79,46.135,0.106,town hall of the commune that absorbed it after 2022,1,
 79207,La Petite-Boissière,79,46.883,-0.741,town hall,0,616.0
 79208,La Peyratte,79,46.675,-0.149,town hall,0,1105.0
 79209,Pierrefitte,79,46.868,-0.301,town hall,0,318.0
 79210,Le Pin,79,46.861,-0.655,town hall,0,1091.0
-79212,Pliboux,79,46.135,0.106,town hall of the commune that absorbed it after 2022,1,
 79213,Pompaire,79,46.609,-0.236,town hall,0,2049.0
 79215,Pougne-Hérisson,79,46.662,-0.398,town hall,0,353.0
 79216,Prahecq,79,46.259,-0.345,town hall,0,2252.0
@@ -31756,7 +31660,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 80827,Woincourt,80,50.065,1.538,town hall,0,1302.0
 80828,Woirel,80,49.96,1.824,town hall,0,46.0
 80829,Y,80,49.803,2.989,town hall,0,87.0
-80830,Yaucourt-Bussus,80,50.111,1.999,town hall of the commune that absorbed it after 2022,1,
 80832,Yvrench,80,50.179,2.004,town hall,0,296.0
 80833,Yvrencheux,80,50.182,1.993,town hall,0,130.0
 80834,Yzengremer,80,50.061,1.522,town hall,0,490.0
@@ -32594,7 +32497,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 85018,Beauvoir-sur-Mer,85,46.915,-2.041,town hall,0,4035.0
 85019,Bellevigny,85,46.783,-1.43,town hall,0,6240.0
 85020,Benet,85,46.367,-0.597,town hall,0,4089.0
-85021,La Bernardière,85,47.065,-1.253,town hall of the commune that absorbed it after 2022,1,
 85022,Le Bernard,85,46.439,-1.468,town hall,0,1319.0
 85023,Bessay,85,46.538,-1.155,town hall,0,456.0
 85024,Bois-de-Céné,85,46.938,-1.889,town hall,0,2256.0
@@ -32607,11 +32509,9 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 85034,Bournezeau,85,46.636,-1.171,town hall,0,3452.0
 85035,Bretignolles-sur-Mer,85,46.628,-1.857,town hall,0,5344.0
 85036,La Bretonnière-la-Claye,85,46.483,-1.255,town hall,0,586.0
-85037,Breuil-Barret,85,46.661,-0.733,town hall of the commune that absorbed it after 2022,1,
 85038,Les Brouzils,85,46.887,-1.321,town hall,0,2938.0
 85039,La Bruffière,85,47.014,-1.197,town hall,0,3987.0
 85040,La Caillère-Saint-Hilaire,85,46.619,-0.911,town hall,0,1100.0
-85041,Cezais,85,46.619,-0.878,town hall of the commune that absorbed it after 2022,1,
 85042,Chaillé-les-Marais,85,46.394,-1.02,town hall,0,1924.0
 85045,La Chaize-Giraud,85,46.648,-1.819,town hall,0,1124.0
 85046,La Chaize-le-Vicomte,85,46.672,-1.297,town hall,0,3948.0
@@ -32619,7 +32519,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 85049,Champagné-les-Marais,85,46.381,-1.124,town hall,0,1824.0
 85050,Le Champ-Saint-Père,85,46.512,-1.345,town hall,0,2135.0
 85051,Chantonnay,85,46.687,-1.05,town hall,0,8557.0
-85053,La Chapelle-aux-Lys,85,46.661,-0.733,town hall of the commune that absorbed it after 2022,1,
 85054,La Chapelle-Hermier,85,46.683,-1.723,town hall,0,1098.0
 85055,La Chapelle-Palluau,85,46.784,-1.621,town hall,0,1124.0
 85056,La Chapelle-Thémer,85,46.559,-0.956,town hall,0,393.0
@@ -32770,7 +32669,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 85229,Saint-Hilaire-de-Voust,85,46.589,-0.648,town hall,0,642.0
 85231,Saint-Hilaire-la-Forêt,85,46.448,-1.525,town hall,0,846.0
 85232,Saint-Hilaire-le-Vouhis,85,46.687,-1.131,town hall,0,1101.0
-85233,Saint-Jean-de-Beugné,85,46.557,-1.06,town hall of the commune that absorbed it after 2022,1,
 85234,Saint-Jean-de-Monts,85,46.792,-2.064,town hall,0,8868.0
 85235,Saint-Juire-Champgillon,85,46.579,-1.028,town hall,0,425.0
 85236,Saint-Julien-des-Landes,85,46.64,-1.713,town hall,0,2085.0
@@ -32801,7 +32699,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 85267,Sainte-Radégonde-des-Noyers,85,46.377,-1.059,town hall,0,990.0
 85268,Saint-Révérend,85,46.7,-1.83,town hall,0,1549.0
 85269,Saint-Sigismond,85,46.349,-0.689,town hall,0,428.0
-85271,Saint-Sulpice-en-Pareds,85,46.619,-0.878,town hall of the commune that absorbed it after 2022,1,
 85273,Saint-Urbain,85,46.876,-2.008,town hall,0,2000.0
 85274,Saint-Valérien,85,46.527,-0.94,town hall,0,557.0
 85276,Saint-Vincent-Sterlanges,85,46.74,-1.086,town hall,0,747.0
@@ -33039,7 +32936,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 86228,Saint-Laurent-de-Jourdes,86,46.391,0.546,town hall,0,192.0
 86229,Saint-Léger-de-Montbrillais,86,47.072,-0.042,town hall,0,354.0
 86230,Saint-Léomer,86,46.436,0.993,town hall,0,172.0
-86231,Saint-Macoux,86,46.139,0.229,town hall of the commune that absorbed it after 2022,1,
 86233,Valdivienne,86,46.507,0.637,town hall,0,2715.0
 86234,Saint-Martin-l'Ars,86,46.22,0.53,town hall,0,362.0
 86235,Saint-Maurice-la-Clouère,86,46.378,0.415,town hall,0,1290.0
@@ -33666,7 +33562,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 88389,Repel,88,48.346,5.973,town hall,0,83.0
 88390,Robécourt,88,48.141,5.697,town hall,0,104.0
 88391,Rochesson,88,48.023,6.787,town hall,0,676.0
-88393,Rollainville,88,48.355,5.694,town hall of the commune that absorbed it after 2022,1,
 88394,Romain-aux-Bois,88,48.083,5.719,town hall,0,47.0
 88395,Romont,88,48.357,6.585,town hall,0,358.0
 88398,Les Rouges-Eaux,88,48.263,6.802,town hall,0,80.0
@@ -34053,7 +33948,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 89285,Pailly,89,48.352,3.323,town hall,0,279.0
 89286,Parly,89,47.765,3.349,town hall,0,817.0
 89287,Paron,89,48.19,3.264,town hall,0,4834.0
-89288,Paroy-en-Othe,89,48.034,3.572,town hall,0,150.0
 89289,Paroy-sur-Tholon,89,47.956,3.374,town hall,0,306.0
 89290,Pasilly,89,47.698,4.077,town hall,0,54.0
 89291,Passy,89,48.11,3.304,town hall,0,324.0
@@ -34085,7 +33979,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 89323,Roffey,89,47.918,3.922,town hall,0,148.0
 89324,Rogny-les-Sept-Écluses,89,47.747,2.883,town hall,0,700.0
 89325,Ronchères,89,47.659,3.116,town hall,0,86.0
-89326,Rosoy,89,48.149,3.312,town hall,0,1072.0
 89327,Rousson,89,48.095,3.261,town hall,0,386.0
 89328,Rouvray,89,47.898,3.668,town hall,0,368.0
 89329,Rugny,89,47.898,4.147,town hall,0,78.0
@@ -34580,7 +34473,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 93053,Noisy-le-Sec,93,48.89,2.452,town hall,0,45510.0
 93055,Pantin,93,48.897,2.401,town hall,0,61929.0
 93057,Les Pavillons-sous-Bois,93,48.903,2.507,town hall,0,25804.0
-93059,Pierrefitte-sur-Seine,93,48.936,2.358,town hall of the commune that absorbed it after 2022,1,
 93061,Le Pré-Saint-Gervais,93,48.883,2.403,town hall,0,16993.0
 93062,Le Raincy,93,48.898,2.516,town hall,0,14735.0
 93063,Romainville,93,48.886,2.435,town hall,0,37152.0
@@ -34720,7 +34612,6 @@ code_insee,libelle,dep,latitude,longitude,point_source,merged_after_2022,populat
 95271,Génicourt,95,49.088,2.066,town hall,0,514.0
 95277,Gonesse,95,48.986,2.45,town hall,0,27707.0
 95280,Goussainville,95,49.032,2.473,town hall,0,31301.0
-95282,Gouzangrez,95,49.127,1.891,town hall of the commune that absorbed it after 2022,1,
 95287,Grisy-les-Plâtres,95,49.131,2.05,town hall,0,709.0
 95288,Groslay,95,48.987,2.346,town hall,0,8453.0
 95295,Guiry-en-Vexin,95,49.109,1.85,town hall,0,161.0
