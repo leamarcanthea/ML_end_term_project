@@ -45,7 +45,7 @@ clean = os.path.join(os.getcwd(), "data", "clean_data", "public_services")
 os.makedirs(clean, exist_ok=True)
 
 COG_2022 = os.path.join(os.getcwd(), "data", "clean_data", "COG_2022_INSEE.parquet")              # official list of communes, 2022
-passage_2003_2022 = os.path.join(os.getcwd(), "data", "clean_data", "passage_2003_2022.parquet")  # old codes -> 2022 codes
+passage_2003_2022 = os.path.join(os.getcwd(), "data", "clean_data", "correspondance_communes_2022.parquet")  # any commune code -> final code
 
 ###0. Raw files (sources in data/raw_data/public_services/README.md)
 schools_open_raw = os.path.join(raw, "education_etablissements_ouverts.csv")     # Education nationale: schools open today
@@ -62,7 +62,7 @@ etalab_raw = os.path.join(raw, "etalab_decoupage_administratif_communes_2026.jso
 
 ###1. Years
 years_schools = list(range(2012, 2022))   # school years (rentrée) 2012 to 2021
-years_apl = [2015, 2016, 2017, 2018, 2019, 2021, 2022]  # DREES editions (no 2020 edition)
+years_apl = [2015, 2016, 2017, 2018, 2019, 2021]  # DREES editions (no 2020 edition)
 years_gares = list(range(2015, 2022))     # SNCF ridership starts in 2015
 
 ###2. School types (nature codes of the Education nationale)
@@ -81,7 +81,7 @@ maternity_far = 45         # minutes (DREES threshold)
 # 1. Common tools
 # -----------------------------------------------------------------------------
 
-###1. The 34,955 communes of 2022, and the conversion of any commune code to its 2022 code
+###1. Get the 2022 geography + our fusions.
 cog = pd.read_parquet(COG_2022)
 communes = (cog.loc[cog["TYPECOM"] == "COM", ["COM", "LIBELLE", "DEP"]]
             .rename(columns={"COM": "code_insee", "LIBELLE": "libelle", "DEP": "dep"})
@@ -91,7 +91,9 @@ arm = cog[cog["TYPECOM"] == "ARM"]
 arm_vers_commune = dict(zip(arm["COM"], arm["COMPARENT"]))      # Paris, Lyon, Marseille arrondissements -> city
 passage = pd.read_parquet(passage_2003_2022)
 vers_2022 = dict(zip(passage["code_ancien"], passage["code_2022"]))
-
+communes = pd.DataFrame({"code_insee": sorted(set(passage["code_2022"]))}).merge(communes, on="code_insee", how="left")  # our 34,846 final communes
+communes["dep"] = communes["dep"].fillna(communes["code_insee"].str[:2])  # the few communes created after 2022
+cog_com = set(communes["code_insee"])
 
 def to_2022(code):
     """Any commune code (2003 to 2026) -> commune of 1 January 2022, or NaN (overseas collectivities, invalid codes)."""
@@ -303,6 +305,7 @@ for y, f in urgences_raw.items():
     for c in ["tps_SU_SMUR", "tps_SU_SMUR_MCS", "tps_ycheli", "pop", "SU", "SMUR"]:
         d[c] = pd.to_numeric(d[c], errors="coerce")
     d["code_insee"] = d["code"].map(to_2022)
+    print(y, "unknown codes, dropped:", d.loc[d["code_insee"].isna(), "code"].tolist()) #none in 2015 or 2019
     d = d[d["code_insee"].notna()]
     t = per_commune(d, ["tps_SU_SMUR", "tps_SU_SMUR_MCS", "tps_ycheli"], "pop").round(1)
     t.columns = [f"time_ed_or_smur_{y}", f"time_ed_smur_or_mcs_{y}", f"time_incl_helicopters_{y}"]
@@ -337,8 +340,9 @@ for y, f in maternites_raw.items():
         d = pd.read_excel(f, sheet_name=sheet, dtype={"COMR": str, "COME_Mater": str}, engine="calamine")
         for c in ["HC_Mater", "Temps_moy_Mater", "KM_Mater"]:
             d[c] = pd.to_numeric(d[c], errors="coerce")
-            d.loc[d[c] >= 9999, c] = np.nan                       # 9999 = no route could be computed
+            d.loc[d[c] >= 9999, c] = np.nan   #9999 = no route could be computed
         d["code_insee"] = d["COMR"].map(to_2022)
+        print(y, tag, "unknown codes, dropped:", d.loc[d["code_insee"].isna(), "COMR"].tolist()) #none in all 3 years
         d["pop"] = pd.to_numeric(d["COMR"].map(w16), errors="coerce")
         d = d[d["code_insee"].notna()]
         t = per_commune(d, ["Temps_moy_Mater", "HC_Mater", "KM_Mater"], "pop").round(1)
@@ -356,7 +360,7 @@ for y in maternites_raw:
 mat[f"became_over_{maternity_far}min_2008_2017"] = ((mat["time_mat_2008"] <= maternity_far) & (mat["time_mat_2017"] > maternity_far)) \
     .where(mat["time_mat_2008"].notna() & mat["time_mat_2017"].notna()).astype("Int64")
 mat["lost_maternity_2008_2017"] = ((mat["has_maternity_2008"] == 1) & (mat["has_maternity_2017"] == 0)).astype("Int64")
-save(mat, "maternity_access_2000_2008_2017.csv")
+save(mat, "maternity_access_2000_2008_2017.csv") ##mainland: 29 min on average in 2017, and 22% of communes got further away since 2000. No time for 16 communes: islands with no road to the mainland
 
 
 # -----------------------------------------------------------------------------
@@ -481,11 +485,9 @@ fserv["france_services_before_2022"] = (n_fs(before22) > 0).astype(int)
 fserv["france_services_fixed_before_2022"] = (n_fs(before22 & fs["fixed"]) > 0).astype(int)
 fserv["france_services_before_2021"] = (n_fs(before21) > 0).astype(int)
 fserv["n_france_services_before_2022"] = n_fs(before22)
-fserv["first_france_services_date"] = fserv["code_insee"].map(fs.groupby("code_insee")["date"].min()).dt.date
+fserv["first_france_services_date"] = fserv["code_insee"].map(fs[before22].groupby("code_insee")["date"].min()).dt.date
 fserv["first_france_services_year"] = pd.to_datetime(fserv["first_france_services_date"]).dt.year.astype("Int64")
-fserv["france_services_2026"] = (n_fs(fs["code_insee"].notna()) > 0).astype(int)
-for name, mask in [("km_france_services_end_2020", before21 & fs["fixed"]), ("km_france_services_end_2021", before22 & fs["fixed"]),
-                   ("km_france_services_2026", fs["fixed"])]:
+for name, mask in [("km_france_services_end_2020", before21 & fs["fixed"]), ("km_france_services_end_2021", before22 & fs["fixed"])]:
     q = fs[mask & fs["latitude"].notna()]
     fserv.loc[has_point, name] = nearest_km(points.loc[has_point, "lat"], points.loc[has_point, "lon"], q["latitude"], q["longitude"])
 save(fserv, "france_services.csv")
@@ -501,19 +503,19 @@ print("\n9. Controls")
 
 ###1. Records whose commune could not be converted to 2022 (expected: overseas collectivities only)
 print("Schools/lycées without a 2022 commune:", etab["code_insee"].isna().sum(),
-      etab.loc[etab["code_insee"].isna(), "code_source"].str[:3].value_counts().head(5).to_dict())
+      etab.loc[etab["code_insee"].isna(), "code_source"].str[:3].value_counts().head(5).to_dict()) ##2,183: at least 1,016 are in overseas collectivities, most of the others probably have no commune code. High schools with coordinates still count in the distances
 print("France Services without a 2022 commune:", fs["code_insee"].isna().sum())
 print("Stations not located:", (gares["lat"].isna()).sum())
 
 ###2. Totals against official figures
 print("Primary schools 2012 / 2021 (all sectors):", n_schools[2012].sum(), "/", n_schools[2021].sum(),
-      "| official public + private under contract (DEPP RERS): 52,586 / 48,577")
+      "| official public + private under contract (DEPP RERS): 52,586 / 48,577") ##52,993 / 49,747: 1 to 2% above the official figures. Not used: our primary schools come from 0_school_closure.py (2003-2022)
 w = apl["code_insee"].map(points.set_index("code_insee")["population_2026_file"])
 print("Mean APL, simple, 2015 / 2018:", round(apl["apl_2015"].mean(), 2), "/", round(apl["apl_2018"].mean(), 2))
 print("France Services main centres labelled before 2022:", int((before22 & (fs["type_fs"] == "Principale")).sum()),
       "| official at 1 November 2021: 1,745")
-print("Communes with a maternity 2000 / 2008 / 2017:", [int(mat[f"has_maternity_{y}"].sum()) for y in maternites_raw])
-print("Communes with an emergency department 2015 / 2019:", [int(urg[f"has_emergency_dept_{y}"].sum()) for y in urgences_raw])
+print("Communes with a maternity 2000 / 2008 / 2017:", [int(mat[f"has_maternity_{y}"].sum()) for y in maternites_raw]) ##516, 456, 403: -22% since 2000
+print("Communes with an emergency department 2015 / 2019:", [int(urg[f"has_emergency_dept_{y}"].sum()) for y in urgences_raw]) ##530, 522: almost no change
 
 ###3. Every table has the 34,955 communes once
 for name in sorted(os.listdir(clean)):
