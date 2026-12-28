@@ -2,7 +2,7 @@ import os
 import urllib.request
 import pandas as pd
 
-# =============================================================================
+
 # Correspondence table: matches 'old' COG to those as stated by 1 January 2022
 #
 # How to use it in the other scripts:
@@ -12,7 +12,6 @@ import pandas as pd
 # then, as several old communes can fall into the same 2022 commune:
 #     counts -> .groupby("code_insee").sum()  ;  0/1 presence -> .groupby("code_insee").max()
 # Never sum rates or medians (income...): they need a weighted average.
-# =============================================================================
 
 
 # -----------------------------------------------------------------------------
@@ -65,7 +64,7 @@ print("COG communes missing from the table:", len(cog_com - set(corr["code_2022"
 # -----------------------------------------------------------------------------
 # 3. Communes of 2022 that merged/changed code after 2022
 # -----------------------------------------------------------------------------
-#Useful for datasets which are using COG nomenclature from years after 2022 (like it is the case for the SIRENE database for instance). Mostly fusion. If 1 commune B have merged with another commune (A) after a given year (2023 for example), no establishment will be registered on this commune B, but on A. But in our model, that would count as every establishment in B has closed. Si we have to merge the communes together, even if the merging has happened after 2022.
+#Useful for datasets which are using COG nomenclature from years after 2022 (like it is the case for the SIRENE database for instance). Mostly fusion. If 1 commune (B) has merged with another commune (A) after a given year (2023 for example), no establishment will be registered on this commune B, but on A. But in our model, that would count as every establishment in B has closed. Si we have to merge the communes together, even if the merging has happened after 2022.
 
 if not os.path.exists(evenements_raw):
     urllib.request.urlretrieve(evenements_url, evenements_raw) 
@@ -85,5 +84,40 @@ for _ in range(2):
 nouveaux = sorted(set(corr["code_2022"]) - set(corr["code_ancien"]))
 corr = pd.concat([corr, pd.DataFrame({"code_ancien": nouveaux, "code_2022": nouveaux, "source": "nouveau_code"})], ignore_index=True)
 
+# -----------------------------------------------------------------------------
+# 4. Communes that have merge before 2003
+# -----------------------------------------------------------------------------
+#Same register, for the communes that merged just BEFORE 2003 (needed for the 2002 votes and income). INSEE's correspondence table only starts in 2003. We start in 1995 because the Cagé-Piketty files sometimes keep an old code for years (88034, merged in 1995, is still used in 2002 and 2007).
+old_mergers = ev[(ev["DATE_EFF"] >= "1995-01-01") & (ev["DATE_EFF"] <= "2003-01-01")
+                 & ev["MOD"].isin(["30", "31", "32", "33", "41", "50"]) #same events as above
+                 & (ev["TYPECOM_AV"] == "COM") & (ev["TYPECOM_AP"] == "COM")
+                 & (ev["COM_AV"] != ev["COM_AP"])
+                 & ~ev["COM_AV"].isin(corr["code_ancien"])] #only the codes that are not already in the table
+old_mergers = old_mergers.drop_duplicates("COM_AV", keep="last")
+
+vers = dict(zip(corr["code_ancien"], corr["code_2022"])) #old code -> final code
+added = pd.DataFrame({"code_ancien": old_mergers["COM_AV"], "code_2022": old_mergers["COM_AP"].map(vers), "source": "before_2003"})
+corr = pd.concat([corr, added], ignore_index=True)
+print("Codes added (mergers 1995-2003):", len(added), "| not matched:", added["code_2022"].isna().sum()) #code added: 16, and 0 not matched.
+
+
+# -----------------------------------------------------------------------------
+# 5. Communes that separated between 2002 and 2022
+# -----------------------------------------------------------------------------
+#If B left A in 2012, B's data are counted in A before 2012, and in B after. To compare the same territory over time, we put B back with A in all the datasets (as for the mergers).
+splits = ev[(ev["DATE_EFF"] >= "2002-04-21") & (ev["DATE_EFF"] <= "2022-01-01") #from the 2002 election to our reference date
+            & (ev["MOD"] == "21") #21 = a commune separates from another one
+            & (ev["TYPECOM_AV"] == "COM") & (ev["TYPECOM_AP"] == "COM")
+            & (ev["COM_AV"] != ev["COM_AP"])] #COM_AP (B) left COM_AV (A)
+b_back_to_a = dict(zip(splits["COM_AP"], splits["COM_AV"].map(vers)))
+corr["code_2022"] = corr["code_2022"].replace(b_back_to_a)
+print("Separated communes put back together:", len(b_back_to_a), "| not matched:", splits["COM_AV"].map(vers).isna().sum()) #22 | 0
+
+
+# -----------------------------------------------------------------------------
+# 6. Save clean data
+# -----------------------------------------------------------------------------
+
 #print("2022 communes grouped into another one:", len(cog_com & set(b_vers_a))) #92
-print("Final number of communes:", corr["code_2022"].nunique(), "instead of", len(cog_com)) #34868 instead of 34955
+print("Final number of communes:", corr["code_2022"].nunique(), "instead of", len(cog_com)) #34846  instead of 34955 when only looking at the number of communes in 2022 COG nomenclature. 
+corr.to_parquet(corr_clean, index=False)

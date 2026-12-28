@@ -33,6 +33,7 @@ df = pd.read_excel(votes_per_commune_raw,
                    header=None, #don't keep the existing header, we will rename the columns below
                    skiprows=1, #drop then the row corresponding to the header
                    names=colonnes, #rename the cols
+                   engine='openpyxl',
                    dtype=str) #for the region code, for example 'Ain', we want to keep the '0' before the '1', to get INSEE codes by region (see below)
  
  
@@ -129,7 +130,7 @@ print(inconnus[["code_dep", "code_com", "libelle_com", "code_insee"]])
 print("Duplicates :", df["code_insee"].duplicated().sum()) #0
  
 ###3. Number of communes (incl. DROM) and number of DROM communes (expected: 129 in DROM)
-print("Communes in my file:", len(df)) #34 949 = 34 955 in the COG - 6 destroyed villages
+print("Communes in my file:", len(df)) #34,949 = 34,955 in the COG - 6 destroyed villages
 print("  incl. outre-mer :", df["drom"].sum()) #129
  
 ###4. Check for communes in COG that are not in my file
@@ -179,7 +180,7 @@ print("Part Le Pen + Zemmour sur le fichier :",
  
  
 # -----------------------------------------------------------------------------
-# 6b. MODIF 2: group the communes that merged after 2022 (same grouping as in all the other datasets)
+# 6b. MODIF 2: group the communes that merged after 2022 or separated between 2002 and 2022 (same grouping as in all the other datasets)
 # -----------------------------------------------------------------------------
 # Must be done BEFORE computing the shares: we add up the votes, we never add up percentages.
  
@@ -193,10 +194,10 @@ df = df.sort_values("principale", ascending=False)               # A first: we k
  
 a_sommer = ["inscrits", "abstentions", "votants", "blancs", "nuls", "exprimes"] + colonnes_voix + ["far_right_votes", "far_right_votes_ext"]
 a_garder = ["code_dep", "libelle_dep", "libelle_com", "drom"]
-print("Communes before grouping:", len(df)) #34 936 = 34 949 - 13 communes with no valid vote
+print("Communes before grouping:", len(df)) #34936 = 34949 - 13 communes with no valid vote
 df = df.groupby("code_final", as_index=False).agg({**{c: "sum" for c in a_sommer}, **{c: "first" for c in a_garder}})
 df = df.rename(columns={"code_final": "code_insee"})
-print("Communes after grouping:", len(df)) #34 849: the 87 communes absorbed since 2022 are added to the commune that absorbed them
+print("Communes after grouping:", len(df)) #34827: 34 936 - 87 communes absorbed since 2022 (added to the commune that absorbed them) - 22 communes that separated between 2002 and 2022 (put back with the commune they left
  
  
 # -----------------------------------------------------------------------------
@@ -229,6 +230,6 @@ colonnes_finales = (["code_insee", "code_dep", "libelle_dep", "libelle_com", "dr
  
 os.makedirs(os.path.dirname(votes_per_commune), exist_ok=True)  # create data/clean_data/ if needed
  
-print("\nFinal number of communes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum(), "| missing values:", df[colonnes_finales].isna().sum().sum()) #34 849 | 0 | 0. The 19 communes missing compared with the other datasets (34 868) = 6 destroyed villages + 13 with no valid vote
+print("\nFinal number of communes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum(), "| missing values:", df[colonnes_finales].isna().sum().sum()) #34827 | 0 | 0. The 19 communes missing compared with the other datasets (34 868) = 6 destroyed villages + 13 with no valid vote
 print("Le Pen + Zemmour after grouping (expected: same as before):", round(100 * df["far_right_votes"].sum() / df["exprimes"].sum(), 2), "%") #30.48%, unchanged
 df[colonnes_finales].to_parquet(votes_per_commune, index=False)
