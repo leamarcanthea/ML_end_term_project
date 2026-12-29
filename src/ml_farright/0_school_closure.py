@@ -40,6 +40,7 @@ ecoles = ecoles[ecoles["nature_uai"].isin(natures)]
 ###2. Dates
 ecoles["date_ouverture"] = pd.to_datetime(ecoles["date_ouverture"])
 ecoles["date_fermeture"] = pd.to_datetime(ecoles["date_fermeture"])
+print("CHECK: schools with no opening date (never counted as open):", ecoles["date_ouverture"].isna().sum(), "out of", len(ecoles)) #0
 
 ###3. Final commune code
 corr = pd.read_parquet(corr_clean)
@@ -49,11 +50,11 @@ ecoles["code_insee"] = ecoles["code_commune"].map(vers_2022)
 ###4. CHECK: schools without a valid commune code (dropped). Which ones, among those open after 1 January 2003?
 perdues = ecoles[ecoles["code_insee"].isna() & ~(ecoles["date_fermeture"] < "2003-01-01")]
 sans_code = perdues["code_commune"].isna()
-print("Schools dropped:", len(perdues)) #936 :.
+print("Schools dropped:", len(perdues)) #936
 
 # (a) Code not in the table: only overseas COLLECTIVITIES (COM), which are outside our sample. The overseas DEPARTMENTS (DROM) should be kept, see the check in section 4.
-print("\n(a) Code not in our table (expected: only overseas collectivities):", (~sans_code).sum()) #652
-print(perdues.loc[~sans_code, "libelle_departement"].value_counts()) #New Caledonia 335, French Polynesia 257, Saint-Martin 28, Wallis and Futuna 16, Saint-Pierre-et-Miquelon 9, Saint-Barthelemy 7
+print("\n(a) Code not in our table (expected: only overseas collectivities):", (~sans_code).sum()) #Nouvelle-Calédonie (335), Polynésie Française (257), Saint-Martin (28), Wallis et Furtuna (16), St-Pierre-et-Miquelon (9), Saint-barth: 7
+print(perdues.loc[~sans_code, "libelle_departement"].value_counts()) 
 
 # (b) No commune code at all: 284 closed schools, almost all in mainland France. We can't place them, so they are dropped (0.5% of the schools open in 2003). Consequence: if a dropped school was the only one in its commune, that commune is counted as "no school in 2003" instead of "lost its last school". This concerns about 45 communes (estimated with the coordinates of the schools), compared with 2,625 that lost their last school. We can argue that this is negligible.
 print("\n(b) No commune code at all:", sans_code.sum()) #284 closed schools have an empty commune code, so we don't know which commune they belong to, and they're dropped.
@@ -66,7 +67,7 @@ ecoles = ecoles[ecoles["code_insee"].notna()]
 # 2. Number of schools open on 1 January, per commune
 # -----------------------------------------------------------------------------
 
-df = pd.DataFrame({"code_insee": sorted(corr["code_2022"].unique())})      # one row per commune
+df = pd.DataFrame({"code_insee": sorted(corr["code_2022"].unique())})  #one row per commune
 
 for an in [2003, 2022]:
     jour = pd.Timestamp(an, 1, 1)
@@ -99,12 +100,12 @@ df["lost_some_schools"] = ((apres < avant) & (apres > 0)).astype(int)
 # -----------------------------------------------------------------------------
 
 print("\nCommunes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum(), "| missing values:", df.isna().sum().sum()) #no duplicate, no longer any misisng value!!
-print("Schools in France: 2003:", avant.sum(), "| 2022:", apres.sum()) #57 625 | 49 722
-print("Communes with a school: 2003:", (avant > 0).sum(), "| 2022:", (apres > 0).sum()) #24 110 | 21 576
-print("No school in 2003:", df["no_school_2003"].sum()) #10 758, so 30.9% of all communes
-print("Lost their last school:", df["lost_last_school"].sum()) #2 625, so 10.9% of the communes that had a school in 2003
-print("  > of which had only one school in 2003:", ((df["lost_last_school"] == 1) & (avant == 1)).sum()) #2 556: almost all of them, same case as Fernandes & Tavares (2026)
-print("Lost some schools, but not the last one:", df["lost_some_schools"].sum()) #3 740, so 15.5% of the communes that had a school in 2003
+print("Schools in France: 2003:", avant.sum(), "| 2022:", apres.sum()) #2003: 57,625 | 2022: 49,722
+print("Communes with a school: 2003:", (avant > 0).sum(), "| 2022:", (apres > 0).sum()) #2003: 24,102 | 2022: 21,569
+print("No school in 2003:", df["no_school_2003"].sum()) #10,744 so 30.83% of all communes
+print("Lost their last school:", df["lost_last_school"].sum()) #2,624, so 7.53% of all communes, and 10.9% of communes with a school in 2003
+print("  > of which had only one school in 2003:", ((df["lost_last_school"] == 1) & (avant == 1)).sum()) #2,555: almost all of them, same case as Fernandes & Tavares (2026)
+print("Lost some schools, but not the last one:", df["lost_some_schools"].sum()) #3,739, so 15.5% of the communes that had a school in 2003
 print("No school in 2003 but at least one in 2022:", ((avant == 0) & (apres > 0)).sum()) #91
 
 ### CHECK: the 5 overseas departments (DROM) are in the data (expected: 32, 34, 22, 24 and 17 communes)
