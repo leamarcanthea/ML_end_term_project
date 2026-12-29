@@ -75,7 +75,10 @@ def vers_2022(code):
     return code if code in com22.index else None
 
 
-passage = pd.Series({c: vers_2022(c) for c in eff.index}, name="code_commune_2022")
+corr = pd.read_parquet("data/clean_data/correspondance_communes_2022.parquet")
+corr = dict(zip(corr["code_ancien"], corr["code_2022"]))  # any commune code -> final code
+arm = set(cog[cog.TYPECOM == "ARM"].COM)  # Paris, Lyon, Marseille: arrondissements left out (the whole city is already in the file)
+passage = pd.Series({c: None if c in arm else corr.get(c) for c in eff.index}, name="code_commune_2022")
 non_rattaches = passage[passage.isna()]
 eff = eff.join(passage)
 eff = eff[eff.code_commune_2022.notna()]
@@ -92,9 +95,9 @@ def part(num, den):
 
 I = pd.DataFrame(index=E.index)
 I.index.name = "code_commune_2022"
-I["libelle"] = com22.loc[I.index, "LIBELLE"]
-I["dep"] = com22.loc[I.index, "DEP"]
-I["reg"] = com22.loc[I.index, "REG"]
+I["libelle"] = com22["LIBELLE"].reindex(I.index)
+I["dep"] = com22["DEP"].reindex(I.index)
+I["reg"] = com22["REG"].reindex(I.index)
 I["nb_communes_2021_fusionnees"] = n_fusion
 I["pop_2018"] = E.P18_POP
 # Âge
@@ -133,7 +136,7 @@ I["part_residences_secondaires"] = part(E.P18_RSECOCC, E.P18_LOG)
 I["petite_commune_moins_200hab"] = (I.pop_2018 < 200).astype(int)
 I["dom"] = I.dep.str.len().eq(3).astype(int)
 
-manquantes = sorted(set(com22.index) - set(I.index))
+manquantes = sorted(set(corr.values()) - set(I.index))
 I.reset_index().to_csv(OUT / "indicateurs_demographiques_rp2018_cog2022.csv", index=False, float_format="%.6g")
 eff.reset_index()[["code_rp2018", "code_commune_2022"]].to_csv(OUT / "passage_rp2018_cog2022.csv", index=False)
 print("Communes COG2022 :", len(com22), "| lignes produites :", len(I),
