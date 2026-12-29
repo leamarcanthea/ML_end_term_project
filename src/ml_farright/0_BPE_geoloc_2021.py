@@ -35,14 +35,11 @@ places = {"culture": {"F303": "cinema",
                     "F120": "fitness_room",
                     "F121": "gymnasium"}}
 
-###2. Major services, for the distances
-services = {"maternity": ["D107"],
-            "emergency": ["D106"],
-            "high_school": ["C301", "C302"], # general/technological + vocational
-            "station": ["E107", "E108", "E109"]}  # national, regional, local train stations
+###2. Services for which we compute the distance: train stations only. Maternity, emergency (road time) and high schools (all types) come from public_services_clean.py
+services = {"station": ["E107", "E108", "E109"]}  # national, regional, local train stations
 
 ###3. Coordinate system used by the BPE in each zone (x and y in metres)
-projections = {"metro": 2154, "971": 5490, "972": 5490, "973": 2972, "974": 2975}   #Mayotte (976): no coordinates in the BPE :/
+projections = {"metro": 2154, "corsica": 2154, "971": 5490, "972": 5490, "973": 2972, "974": 2975}   #Mayotte (976): no coordinates in the BPE :/
 
 
 # -----------------------------------------------------------------------------
@@ -101,10 +98,14 @@ print("Communes without coordinates :", df["lon"].isna().sum()) #0 so great.
 
 ###2. Zone of each commune and facility: we never look for a service on the other side of an ocean
 def zone(code):
-    return code.str[:3].where(code.str.startswith("97"), "metro")     # "971", "972"... or "metro"
+    z = code.str[:3].where(code.str.startswith("97"), "metro")     # "971", "972"... or "metro"
+    return z.where(~code.str[:2].isin(["2A", "2B"]), "corsica")    # Corsica is an island too: otherwise its nearest station could be in Nice
 
 df["zone"] = zone(df["code_insee"])
 bpe["zone"] = zone(bpe["code_insee"])
+
+gares = bpe[bpe["TYPEQU"].isin(services["station"])]
+print("CHECK: stations in the BPE:", len(gares), "| with no coordinates (ignored):", gares["x"].isna().sum(), "| in Corsica:", (gares["zone"] == "corsica").sum()) #2,925 stations, not just SNCF cause 63 in Corsica. 0 commune with no coordinates
 
 ###3. For each zone and each service: distance to the nearest one
 for service in services:
@@ -128,16 +129,14 @@ df = df.drop(columns=["lon", "lat", "zone"])
 # 4. Controls
 # -----------------------------------------------------------------------------
 
-print("\nCommunes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum()) #0 duplicates, 34868 communes, all good thank god.
+print("\nCommunes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum()) #0 duplicates, 34846 communes, all good thank god.
 print("\nPlaces: total number, and number of communes with at least one:")
 cols = [c for c in df.columns if c.startswith("n_")]
 print(pd.DataFrame({"total": df[cols].sum(), "communes": (df[cols] > 0).sum()}))
 print("\nDistances in km:")
-print(df[[f"dist_{s}" for s in services]].describe().round(1))
-print("\nMissing distances:") #the distance are rather close i have to say, maternity: on average 18.7 (med: 10.3) and high school: 10.5 (med: 6.6)
-print(df[[f"dist_{s}" for s in services]].isna().sum())
-#17 for maternity, emergency, high schools: exactly nb of communes in Mayotte
-#129 fo stations: exaclty the nb of DROM communes, no train station there so expected/
+print(df[[f"dist_{s}" for s in services]].describe().round(1)) #average: 10.2, median: 8.4, std: 7.8
+print("\nMissing distances:")
+print(df[[f"dist_{s}" for s in services]].isna().sum()) #129 = exactly the nb of DROM communes, no train station there so expected. 489 if there is no Corsican station either (129 + 360 communes in Corsica)
 
 
 # -----------------------------------------------------------------------------

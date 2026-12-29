@@ -62,6 +62,7 @@ etalab_raw = os.path.join(raw, "etalab_decoupage_administratif_communes_2026.jso
 
 ###1. Years
 years_schools = list(range(2012, 2022))   # school years (rentrée) 2012 to 2021
+years_lycee = [2002] + years_schools      # high schools: we add 2002-2003 (= open on 1 January 2003), like the bars and the primary schools (in 0_school_closure.py)
 years_apl = [2015, 2016, 2017, 2018, 2019, 2021]  # DREES editions (no 2020 edition)
 years_gares = list(range(2015, 2022))     # SNCF ridership starts in 2015
 
@@ -372,20 +373,21 @@ lyc = etab[etab["nature"].isin(set(nature_lycee_all + nature_lycee_gt + nature_l
 no_xy = lyc["lat"].isna()                                                  # no coordinates: town hall of its commune
 lyc.loc[no_xy, "lat"] = lyc.loc[no_xy, "code_insee"].map(points.set_index("code_insee")["lat"])
 lyc.loc[no_xy, "lon"] = lyc.loc[no_xy, "code_insee"].map(points.set_index("code_insee")["lon"])
+print("CHECK: high schools with no location (dropped):", lyc["lat"].isna().sum(), "| with no opening date (never counted as open):", lyc["d_open"].isna().sum(), "| out of", len(lyc)) #71 on 8,508, so 0.8%, all years combined. So not much issue with data coverage, even when inlcuding older periods. Also no high school with no opening date :)
 lyc = lyc[lyc["lat"].notna()]
 
 lycees = points[["code_insee", "libelle", "dep", "merged_after_2022"]].copy()
-for y in years_schools:
+for y in years_lycee:
     ouverts = lyc[school_year_open(lyc["d_open"], lyc["d_close"], y)]
+    print("CHECK:", y, "high schools open:", ouverts["nature"].isin(nature_lycee_all).sum()) #2002: 4,676, 2021:4,662, number very stable over the years, and not much variation. 
     lycees[f"n_lycee_{y}"] = lycees["code_insee"].map(ouverts[ouverts["nature"].isin(nature_lycee_all)].groupby("code_insee").size()).fillna(0).astype(int)
     for tag, codes in [("lycee", nature_lycee_all), ("lycee_gt", nature_lycee_gt), ("lycee_pro", nature_lycee_pro)]:
         q = ouverts[ouverts["nature"].isin(codes)]
         lycees.loc[has_point, f"km_{tag}_{y}"] = nearest_km(points.loc[has_point, "lat"], points.loc[has_point, "lon"], q["lat"], q["lon"])
-order = (["code_insee", "libelle", "dep", "merged_after_2022"] + [f"n_lycee_{y}" for y in years_schools]
-         + [f"km_{t}_{y}" for t in ("lycee", "lycee_gt", "lycee_pro") for y in years_schools])
-lycees = lycees[order]
+order = (["code_insee", "libelle", "dep", "merged_after_2022"] + [f"n_lycee_{y}" for y in years_lycee]
+         + [f"km_{t}_{y}" for t in ("lycee", "lycee_gt", "lycee_pro") for y in years_lycee])
 for t in ("lycee", "lycee_gt", "lycee_pro"):
-    lycees[f"km_{t}_change_2012_2021"] = (lycees[f"km_{t}_2021"] - lycees[f"km_{t}_2012"]).round(2)
+    lycees[f"km_{t}_change_2002_2021"] = (lycees[f"km_{t}_2021"] - lycees[f"km_{t}_2002"]).round(2)
 lycees["lost_lycee_2012_2021"] = ((lycees["n_lycee_2012"] > 0) & (lycees["n_lycee_2021"] == 0)).astype(int)
 lycees["gained_lycee_2012_2021"] = ((lycees["n_lycee_2012"] == 0) & (lycees["n_lycee_2021"] > 0)).astype(int)
 save(lycees, "lycee_distance_2012_2021.csv")
@@ -517,7 +519,7 @@ print("France Services main centres labelled before 2022:", int((before22 & (fs[
 print("Communes with a maternity 2000 / 2008 / 2017:", [int(mat[f"has_maternity_{y}"].sum()) for y in maternites_raw]) ##516, 456, 403: -22% since 2000
 print("Communes with an emergency department 2015 / 2019:", [int(urg[f"has_emergency_dept_{y}"].sum()) for y in urgences_raw]) ##530, 522: almost no change
 
-###3. Every table has the 34,955 communes once
+###3. Every table has the 34,846 communes once
 for name in sorted(os.listdir(clean)):
     if name.endswith(".csv") and "closures" not in name:
         t = pd.read_csv(os.path.join(clean, name), dtype={"code_insee": str}, usecols=["code_insee"])
