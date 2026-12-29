@@ -64,6 +64,8 @@ com22 = set(cog[cog.TYPECOM == "COM"].COM)
 arm = cog[cog.TYPECOM == "ARM"].set_index("COM")
 parent = cog[cog.TYPECOM.isin(["COMD", "COMA"])].set_index("COM")["COMPARENT"].to_dict()
 mvt = pd.read_csv(SRC / "mvtcommune_2022.csv", dtype=str)
+corr = pd.read_parquet("data/clean_data/correspondance_communes_2022.parquet")
+corr = dict(zip(corr["code_ancien"], corr["code_2022"]))  # any commune code -> final code
 
 
 def table_passage(codes, depuis):
@@ -77,7 +79,7 @@ def table_passage(codes, depuis):
                 return c
             c = parent.get(c) or succ.get(c) or c
         return c if c in com22 else None
-    return pd.Series({c: vers(c) for c in codes})
+    return pd.Series({c: c if c in arm.index else corr.get(c) for c in codes})
 
 
 def agrege(E, passage):
@@ -141,8 +143,8 @@ est_arm = S.index.isin(arm.index)
 C = tableau(S[~est_arm])
 C.index.name = "code_commune_2022"
 lib = cog[cog.TYPECOM == "COM"].set_index("COM")
-C.insert(0, "libelle", lib.loc[C.index, "LIBELLE"])
-C.insert(1, "dep", lib.loc[C.index, "DEP"])
+C.insert(0, "libelle", lib["LIBELLE"].reindex(C.index))
+C.insert(1, "dep", lib["DEP"].reindex(C.index))
 C["perimetre_2013_modifie"] = C.index.isin(scission).astype(int)
 C.reset_index().to_csv(OUT / "variations_2013_2018_cog2022.csv", index=False, float_format="%.6g")
 
