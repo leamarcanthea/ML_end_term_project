@@ -1,0 +1,114 @@
+import pandas as pd
+
+
+# Situation of the communes in 1999, BEFORE the closures (2003-2022): controls of the main linear model
+# Education, age, unemployment: INSEE, 1999 census (sample: noisy in small villages)
+# Foreigners: Cagé-Piketty | Population and vacant housing: INSEE, historical series
+
+
+raw = "data/raw_data/"
+clean = "data/clean_data/"
+
+corr = pd.read_parquet(clean + "correspondance_communes_2022.parquet")
+vers_2022 = dict(zip(corr["code_ancien"], corr["code_2022"]))     #old code -> code in our dataset
+
+
+# -----------------------------------------------------------------------------
+# 1. Load the data, and keep only the counts we need
+# -----------------------------------------------------------------------------
+
+###1. Education: people aged 16 or more who finished school. dpx_rec0 = no diploma, 1 = CEP, 2 = BEPC, 3 = CAP-BEP, 4 = bac, 5 and 6 = higher education
+educ = pd.read_excel(raw + "pop-16ans-dipl6822.xlsx", sheet_name="COM_1999", header=16, dtype={"DR": str, "CR": str}, engine="calamine")
+educ["code"] = educ["DR"] + educ["CR"]     #departement + commune: "01" + "001" = "01001"
+educ["n_educ"] = educ.filter(like="dpx_rec").sum(axis=1)
+educ["n_no_diploma"] = educ.filter(regex="dpx_rec[01]").sum(axis=1)     #no diploma or CEP
+educ["n_higher_educ"] = educ.filter(regex="dpx_rec[56]").sum(axis=1)
+
+###2. Age: groups of 5 years. ageq_rec01 = 0-4 years old, ..., ageq_rec14 = 65-69, ..., ageq_rec20 = 95 or more
+age = pd.read_excel(raw + "pop-sexe-age-quinquennal6822.xlsx", sheet_name="COM_1999", header=13, dtype={"DR": str, "CR": str}, engine="calamine")
+age["code"] = age["DR"] + age["CR"]
+age["n_age"] = age.filter(like="ageq_rec").sum(axis=1)
+age["n_65p"] = age.filter(regex="ageq_rec(14|15|16|17|18|19|20)").sum(axis=1)
+
+###3. Unemployment: active population. Columns ending with rpop8 = 1999. taxtypac_rec1 = has a job, taxtypac_rec2 = unemployed
+work = pd.read_excel(raw + "pop-act-empl-sexe-age-cd.xls", sheet_name="POSITION EMPL_COM", header=7, dtype={"DR": str, "CR": str}, engine="calamine")
+work["code"] = work["DR"] + work["CR"]
+work["n_active"] = work.filter(regex="rpop8$").sum(axis=1)
+work["n_unemployed"] = work.filter(regex="taxtypac_rec2rpop8$").sum(axis=1)
+
+###4. Foreigners (nationality, not immigrants). We take 1999: the years between two censuses are estimated by Cagé-Piketty
+foreign = pd.read_stata(raw + "etrangerscommunes.dta", columns=["codecommune", "etranger1999", "francais1999"])
+foreign["code"] = foreign["codecommune"]
+foreign["n_nationality"] = foreign["etranger1999"] + foreign["francais1999"]
+
+###5. Population and housing (D99 = 1999 census, D90 = 1990 census)
+housing = pd.read_csv(raw + "base-cc-serie-historique-2018.CSV", sep=";", dtype={"CODGEO": str})
+housing = housing[~housing["CODGEO"].str.match(r"751\d\d|6938\d|132\d\d")]     #Paris, Lyon and Marseille: the file has the city AND its arrondissements. We keep the city, otherwise counted twice
+housing["code"] = housing["CODGEO"]
+
+
+# -----------------------------------------------------------------------------
+# 2. Convert the codes and add up the COUNTS (never the shares)
+# -----------------------------------------------------------------------------
+
+df = pd.DataFrame({"code_insee": sorted(set(corr["code_2022"]))})
+df = df[~df["code_insee"].str.startswith("97")]     #mainland only
+
+files = {"education": (educ, ["n_educ", "n_no_diploma", "n_higher_educ"]),
+         "age": (age, ["n_age", "n_65p"]),
+         "unemployment": (work, ["n_active", "n_unemployed"]),
+         "foreigners": (foreign, ["n_nationality", "etranger1999"]),
+         "housing": (housing, ["D99_POP", "D90_POP", "D99_LOG", "D99_LOGVAC"])}
+
+for name, (table, counts) in files.items():
+    table = table[(table[counts[0]] > 0) & ~table["code"].str.startswith("97")].copy()     #0 = the commune did not exist in 1999 (or was empty)
+    table["code_insee"] = table["code"].map(vers_2022)
+    unknown = table[table["code_insee"].isna()]
+    print(f"{name}: {len(table)} communes | not in our table: {len(unknown)} {unknown['code'].tolist()[:10]} | total: {table[counts[0]].sum():,.0f}")
+    table = table.groupby("code_insee", as_index=False)[counts].sum()
+    df = df.merge(table, on="code_insee", how="left", validate="one_to_one")
+
+
+# -----------------------------------------------------------------------------
+# 3. Variables, in %
+# -----------------------------------------------------------------------------
+
+df["part_sans_diplome_1999"] = 100 * df["n_no_diploma"] / df["n_educ"]
+df["part_diplome_sup_1999"] = 100 * df["n_higher_educ"] / df["n_educ"]
+df["part_65p_1999"] = 100 * df["n_65p"] / df["n_age"]
+df["taux_chomage_1999"] = 100 * df["n_unemployed"] / df["n_active"]
+df["part_etrangers_1999"] = 100 * df["etranger1999"] / df["n_nationality"]
+df["part_logements_vacants_1999"] = 100 * df["D99_LOGVAC"] / df["D99_LOG"]
+df["growth_1990_1999"] = 100 * (df["D99_POP"] / df["D90_POP"].where(df["D90_POP"] > 0) - 1)     #was the commune already losing inhabitants before the closures?
+df["population_1999"] = df["D99_POP"]     #more complete than the one of the income file
+
+variables = ["part_sans_diplome_1999", "part_diplome_sup_1999", "part_65p_1999", "taux_chomage_1999",
+             "part_etrangers_1999", "part_logements_vacants_1999", "growth_1990_1999", "population_1999"]
+
+###Communes that separated from another one between the 1999 census and April 2002: they get the shares of the commune they left
+events = pd.read_csv(raw + "v_mvt_commune_2026.csv", dtype=str)
+splits = events[(events["MOD"] == "21") & (events["DATE_EFF"] > "1999-03-08") & (events["DATE_EFF"] < "2002-04-21")
+                & (events["TYPECOM_AV"] == "COM") & (events["TYPECOM_AP"] == "COM") & (events["COM_AV"] != events["COM_AP"])]
+left_from = df["code_insee"].map(dict(zip(splits["COM_AP"], splits["COM_AV"].map(vers_2022))))
+print("\nCommunes that separated in 1999-2002:", left_from.notna().sum())
+for v in variables[:5]:     #not needed for housing and population: INSEE already did it
+    df[v] = df[v].fillna(left_from.map(dict(zip(df["code_insee"], df[v]))))
+
+
+# -----------------------------------------------------------------------------
+# 4. Checks
+# -----------------------------------------------------------------------------
+
+df = df[["code_insee"] + variables]
+print("\nCommunes:", len(df), "| duplicates:", df["code_insee"].duplicated().sum()) #34,717 ad  0 duplicates
+print("\nMissing values:")
+print(df.isna().sum().to_string()) #population & share vacant dwellings for all communes (6 missing are the Verdun villages). For 4 villages: no data on composition by dioloma, 36 for the unemployment rate, and > than 40 for the share of foreign residents.
+print("\nDistribution:")
+print(df[variables].describe().T[["mean", "min", "50%", "max"]].round(1).to_string())
+
+
+# -----------------------------------------------------------------------------
+# 5. Save clean data
+# -----------------------------------------------------------------------------
+
+df.to_parquet(clean + "census_1999_per_commune.parquet", index=False)

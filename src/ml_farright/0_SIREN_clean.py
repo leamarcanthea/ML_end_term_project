@@ -325,8 +325,8 @@ stock.loc[stock["no_bar_2003"] == 1, "bar_years_without"] = 0   #with MODIF: no 
 stock["bar_years_without"] = stock["bar_years_without"].astype(int)
 #Also our simple timing variable for the linear model (among communes that lost all their bars): does the vote increase with the time spent without a bar? Replaces Subtil's event-time analysis, which a single-election cross-section cannot reproduce cleanly (takeover gaps notably, few issues.)
 
-#print("\nCommunes that lost all their bars over 2003-2022:", stock["bar_none_left"].sum()) #3,199, so 27.4% of the 11,678 communes that had a bar in 2003
-#print("Communes that lost more than half of their bars:", stock["bar_lost_half"].sum()) #3,579, so 30.6% (includes those that lost all their bars)
+print("\nCommunes that lost all their bars over 2003-2022:", stock["bar_none_left"].sum()) #3,199, so 27.4% of the 11,678 communes that had a bar in 2003
+print("Communes that lost more than half of their bars:", stock["bar_lost_half"].sum()) #3,579, so 30.6% (includes those that lost all their bars)
 
 
 ###8. Bars: net openings (Subtil's symmetry test). We fllow Subtil's definition: first increase in the stock, after which the stock never decreases again
@@ -341,7 +341,7 @@ stock["bar_years_since_opening"] = 2022 - annee_ouverture         # NaN = no las
 
 # Border years excluded: an increase in the last 3 years (2020-2022) has too few later years
 stock["bar_opened"] = (stock["bar_years_since_opening"] >= 3).fillna(False).astype(int)   #1 = lasting increase (2004-2019)
-#print("Communes with a lasting increase (at least 3 years) in bars (2004-2019):", stock["bar_opened"].sum()) #6,194
+print("Communes with a lasting increase (at least 3 years) in bars (2004-2019):", stock["bar_opened"].sum()) #6,194
 
 
 ###9. Bars: closures of long-established bars (open more than 10 years when they closed), transposition of Bolet's "community pubs" (old, rooted pubs). 1 Limitation though: a change of owner usually creates a new SIRET, so the age is that of the current operator
@@ -372,8 +372,8 @@ vieux_bars = duckdb.sql("""
            END AS remplace
     FROM vieux AS v
 """).df()
-#print("\nLong-established bar closures taken over at the same address (True), not taken over (False), address unknown (None):")
-#print(vieux_bars["remplace"].value_counts(dropna=False)) # false: 11,123, true: 4,187, NA: 1,418
+print("\nLong-established bar closures taken over at the same address (True), not taken over (False), address unknown (None):")
+print(vieux_bars["remplace"].value_counts(dropna=False)) # false: 11,123, true: 4,187, NA: 1,418
 
 # Count per commune: all closures, and closures NOT taken over (= cafés that really disappeared)
 # Unknown address -> counted as not taken over (we cannot show it was taken over)
@@ -387,10 +387,10 @@ for col in ["bar_old_closures", "bar_old_closures_unreplaced"]:
 # Rates relative to the 2003 stock (0 if no bar in 2003, see no_bar_2003)
 stock["bar_old_closure_rate"] = (stock["bar_old_closures"] / stock["stock_bar_2003"].where(stock["stock_bar_2003"] > 0)).fillna(0).clip(upper=1)
 stock["bar_old_closure_unreplaced_rate"] = (stock["bar_old_closures_unreplaced"] / stock["stock_bar_2003"].where(stock["stock_bar_2003"] > 0)).fillna(0).clip(upper=1)
-#print("Long-established bars closed 2003-2022:", stock["bar_old_closures"].sum(),
-#      "in", (stock["bar_old_closures"] > 0).sum(), "communes") #16,728 in 6,839 communes
-#print("  > of which not replaced:", stock["bar_old_closures_unreplaced"].sum(),
-#      "in", (stock["bar_old_closures_unreplaced"] > 0).sum(), "communes") #12,541 in 6,026 communes
+print("Long-established bars closed 2003-2022:", stock["bar_old_closures"].sum(),
+      "in", (stock["bar_old_closures"] > 0).sum(), "communes") #16,728 in 6,839 communes
+print("  > of which not replaced:", stock["bar_old_closures_unreplaced"].sum(),
+     "in", (stock["bar_old_closures_unreplaced"] > 0).sum(), "communes") #12,541 in 6,026 communes
 
 
 ###10. Associations: change over 2003-2022
@@ -400,11 +400,11 @@ for cat in cats_asso:
     stock[f"{cat}_net_change"] = fin - debut  # gain or loss of associations
     stock[f"{cat}_growth_rate"] = ((fin - debut) / debut.where(debut > 0)).fillna(0)   #0 if no association in 2003...
     stock[f"no_{cat}_2003"] = (debut == 0).astype(int) #+ the dummy
-#print("\nCommunes with no association in 2022:", (stock["stock_asso_all_2022"] == 0).sum()) #2119
+print("\nCommunes with no association in 2022:", (stock["stock_asso_all_2022"] == 0).sum()) #2119
 
 ### CHECK: Alsace-Moselle is covered (absent from the RNA, present in SIRENE through category 9260)
 alsace_moselle = stock["code_insee"].str[:2].isin(["57", "67", "68"])
-#print("Associations in Alsace-Moselle in 2022:", stock.loc[alsace_moselle, "stock_asso_all_2022"].sum()) #36,504 associations, so yes, SIRENE covers Alsace-Moselle (RNA does not). These associations would have been missed if we had used the RNA instead of SIRENE.
+print("Associations in Alsace-Moselle in 2022:", stock.loc[alsace_moselle, "stock_asso_all_2022"].sum()) #36,504 associations, so yes, SIRENE covers Alsace-Moselle (RNA does not). These associations would have been missed if we had used the RNA instead of SIRENE.
 
 
 
