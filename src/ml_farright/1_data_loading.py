@@ -20,8 +20,9 @@ scripts = ["0_COG_clean.py", #official list of communes
            "0_public_services_clean.py", #emergency, maternity, high schools, doctors
            "0_2002income.py", #income in 2002, population in 1999
            "0_rurality_clean.py", #rural/urban, population in 2019
-           "0_construire_indicateurs_rp2018.py data/raw_data/census data/clean_data/demographic_data",  #census 2018 (raw folder, then clean folder)
-           "0_construire_variations-demog_2013_2018.py data/raw_data/census data/clean_data/demographic_data"] #census, change 2013-2018
+           "0_construire_indicateurs_rp2018.py",            #census 2018
+           "0_construire_variations-demog_2013_2018.py",    #census, change 2013-2018
+           ]
 
 for script in scripts:
     print("\n ", script, flush=True)
@@ -44,8 +45,9 @@ files = ["vote_per_commune_2022.parquet",
          "public_services/gp_access_apl_2015_2022.csv",
          "income_2002_per_commune.parquet",
          "density_per_commune.parquet",
-         "demographic_data/indicateurs_demographiques_rp2018_cog2022.csv",
-         "demographic_data/variations_2013_2018_cog2022.csv"]
+         "indicateurs_demographiques_rp2018_cog2022.csv",
+         "variations_2013_2018_cog2022.csv",
+         ]
 
 corr = pd.read_parquet("data/clean_data/correspondance_communes_2022.parquet")
 

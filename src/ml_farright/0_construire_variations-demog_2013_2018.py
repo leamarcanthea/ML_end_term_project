@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+SRC, OUT = Path("data/raw_data"), Path("data/clean_data")  # raw census files, results
 OUT.mkdir(parents=True, exist_ok=True)
 CS = [1, 2, 3, 4, 5, 6]
 
@@ -59,11 +59,11 @@ E21 = E21.join(img1a("BTT_TD_IMG1A_2018.CSV", "utf-8").add_suffix("_18"))
 E15 = img1a("BTT_TD_IMG1A_2013.txt", "latin-1").add_suffix("_13")   # géographie 2015
 
 # ---------- 2. Passage vers le COG 2022 ----------
-cog = pd.read_csv(SRC / "commune_2022.csv", dtype=str)
+cog = pd.read_csv("data/raw_data/commune_2022.csv", dtype=str)
 com22 = set(cog[cog.TYPECOM == "COM"].COM)
 arm = cog[cog.TYPECOM == "ARM"].set_index("COM")
 parent = cog[cog.TYPECOM.isin(["COMD", "COMA"])].set_index("COM")["COMPARENT"].to_dict()
-mvt = pd.read_csv(SRC / "mvtcommune_2022.csv", dtype=str)
+mvt = pd.read_csv("data/raw_data/v_mvt_commune_2026.csv", dtype=str)
 corr = pd.read_parquet("data/clean_data/correspondance_communes_2022.parquet")
 corr = dict(zip(corr["code_ancien"], corr["code_2022"]))  # any commune code -> final code
 
@@ -95,7 +95,7 @@ S15 = agrege(E15, table_passage(E15.index, "2015-01-01"))
 # portent sur l'ancien périmètre fusionné (ex. Troarn 14712 inclut Sannerville 14666
 # en 2013), et le RP2013 aussi pour Saint-Lucien / Sigy-en-Bray. On vide 2013 pour
 # la commune rétablie et sa commune d'origine.
-r = mvt[(mvt.DATE_EFF > "2015-01-01") & (mvt.MOD == "21")]  # RP2013 = géographie 2015
+r = mvt[(mvt.DATE_EFF > "2015-01-01") & (mvt.DATE_EFF <= "2022-01-01") & (mvt.MOD == "21")]  # RP2013 = géographie 2015. We stop in 2022, as the register goes up to 2026
 scission = sorted(set(r[r.TYPECOM_AP == "COM"].COM_AP) | set(r[r.TYPECOM_AV == "COM"].COM_AV))
 S = S21.join(S15, how="left")
 cols13 = [c for c in S.columns if c.startswith(("P13_", "C13_")) or c.endswith("_13")]

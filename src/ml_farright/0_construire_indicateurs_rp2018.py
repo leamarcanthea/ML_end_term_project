@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+SRC, OUT = Path("data/raw_data"), Path("data/clean_data")  # raw census files, results
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -59,10 +59,10 @@ eff = pd.concat([struct, dipl, emploi, caract, hist, img, nat, men], axis=1)
 eff.index.name = "code_rp2018"
 
 # ---------- 2. Passage COG 2021 -> COG 2022 ----------
-cog = pd.read_csv(SRC / "commune_2022.csv", dtype=str)
+cog = pd.read_csv("data/raw_data/commune_2022.csv", dtype=str)
 com22 = cog[cog.TYPECOM == "COM"].set_index("COM")
 parent = cog[cog.TYPECOM.isin(["COMD", "COMA"])].set_index("COM")["COMPARENT"].to_dict()
-mvt = pd.read_csv(SRC / "mvtcommune_2022.csv", dtype=str)
+mvt = pd.read_csv("data/raw_data/v_mvt_commune_2026.csv", dtype=str)
 mvt = mvt[(mvt.DATE_EFF > "2021-01-01") & (mvt.TYPECOM_AV == "COM") & (mvt.TYPECOM_AP == "COM")]
 succ = mvt[mvt.COM_AV != mvt.COM_AP].groupby("COM_AV")["COM_AP"].last().to_dict()
 
@@ -140,4 +140,4 @@ manquantes = sorted(set(corr.values()) - set(I.index))
 I.reset_index().to_csv(OUT / "indicateurs_demographiques_rp2018_cog2022.csv", index=False, float_format="%.6g")
 eff.reset_index()[["code_rp2018", "code_commune_2022"]].to_csv(OUT / "passage_rp2018_cog2022.csv", index=False)
 print("Communes COG2022 :", len(com22), "| lignes produites :", len(I),
-      "| communes 2022 sans RP2018 :", manquantes, "| codes RP non rattachés :", list(non_rattaches.index))
+      "| communes 2022 sans RP2018 :", manquantes, "| codes RP non rattachés :", list(non_rattaches.index)) #34,829 communes = 34,846 - 17 in Mayotte (not in this census). Not matched: only the 45 arrondissements of Paris, Lyon and Marseille, left out on purpose
